@@ -1,77 +1,89 @@
 :root {
-    --bg-dark: #0F0F0F;
-    --text-main: #f5ecec;
+  --bg-dark: #111827; /* aku ubah yah warna nya ke gini biar serasi dengan logo */
+  --card-bg: #0b1220;
+  --text-main: #f1f5f9;
+  --text-sub: #94a3b8;
+  --accent-purple: #e8e5f1;
+  --accent-cyan: #38bdf8; /* biru logo */
+  --border-color: rgba(148, 163, 184, 0.15);
+  --gradient-text: linear-gradient(135deg, #38bdf8, #e8e5f1);
+  --gradient-btn: linear-gradient(135deg, #38bdf8, #0ea5e9);
 }
 
 body {
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    font-family: 'Poppins', sans-serif;
-    color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: var(--text-main);
 
-   background: radial-gradient(
-    circle at 50% 50%,
-    #000000 0%,
-    #151414 40%,
-    #202020 75%,
-    #080808 100%
-);
-    background-attachment: fixed;
-}
+
+background-color: #111827;
+
 header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 3rem;
-    border-bottom: 1px solid rgba(237, 205, 205, 0.08);
-    background-color: rgba(1, 4, 15, 0.8);
-}   
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid rgba(237, 205, 205, 0.08);
+  background-color: rgba(1, 4, 15, 0.8);
+}
 
 nav a {
-    color: #ffffff;
-    text-decoration: none;
-    margin-left: 1.5rem;
-    font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
 }
 
 .logo {
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #f5ecec;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
 
+.logo-icon {
+  width: 600p;
+  height: 75px;
+  object-fit: contain;
+}
 
-
+.logo span {
+  color: var(--accent-purple);
+}
 
 .help-container {
-    max-width: 800px;
-    margin: 0 auto;
-    padding: 2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
 
-    background: transparent;
+  background: transparent;
 
-    border-radius: 10px;
-    box-shadow: none;
+  border-radius: 10px;
+  box-shadow: none;
 }
 
 .faq-item {
-    margin-bottom: 1.5rem;
-    padding: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
 
-    background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.04);
 
-    border: 1px solid rgba(192, 227, 223, 0.15);
-    border-radius: 8px;
+  border: 1px solid rgba(192, 227, 223, 0.15);
+  border-radius: 8px;
 
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 
-    transition: background-color 0.3s ease-in-out,
-                transform 0.3s ease-in-out;
+  transition:
+    background-color 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
 }
 
 .faq-item:hover {
-    background: rgba(240, 236, 236, 0.08);
-    transform: translateY(-8px);
-    border-color: rgba(253, 255, 255, 0.4);
+  background: rgba(240, 236, 236, 0.08);
+  transform: translateY(-8px);
+  border-color: rgba(253, 255, 255, 0.4);
 }

@@ -1,0 +1,212 @@
+:root {
+  --bg-dark: #111827; /* aku ubah yah warna nya ke gini biar serasi dengan logo */
+  --card-bg: #0b1220;
+  --text-main: #f1f5f9;
+  --text-sub: #94a3b8;
+  --accent-purple: #e8e5f1;
+  --accent-cyan: #38bdf8; /* biru logo */
+  --border-color: rgba(148, 163, 184, 0.15);
+  --gradient-text: linear-gradient(135deg, #38bdf8, #e8e5f1);
+  --gradient-btn: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+/* buat reset, bintang ini buat select semua elemen ntar mastiin elemennya mulai dari titik nol */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background-color: rgba(
+    11,
+    18,
+    32,
+    0.92
+  ); /* ini gw juga ubah header nya biar nyambung */
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-icon {
+  width: 600p;
+  height: 75px;
+  object-fit: contain;
+}
+
+.logo span {
+  color: var(--accent-purple);
+}
+
+nav a {
+  color: var(--text-sub);
+  text-decoration: none;
+  margin-left: 2rem;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: var(--text-main);
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 3rem 1rem;
+  margin-bottom: 4rem;
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(139, 92, 246, 0.12);
+  color: var(--accent-purple);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  padding: 0.4rem 1.2rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero h1 span {
+  background: var(--gradient-text);
+  -webkit-text-fill-color: transparent;
+}
+
+.hero p {
+  color: var(--text-sub);
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+}
+
+.btn-primary {
+  background: var(--gradient-btn);
+  color: #02010cb3;
+
+  padding: 0.8rem 2rem;
+  border-radius: 30px;
+
+  text-decoration: none;
+  font-weight: 600;
+
+  box-shadow: 0 4px 15px rgba(30, 27, 75, 0.2);
+
+  transition:
+    transform 0.3s,
+    box-shadow 0.3s;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 20px rgba(30, 27, 75, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(228, 227, 231, 0.5);
+}
+
+/* 6. Cards Grid (<article>) */
+.materi-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-main);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  padding: 2rem;
+  border-radius: 16px;
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(228, 228, 228, 0.4);
+}
+
+.card-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  letter-spacing: 1px;
+  margin-bottom: 0.8rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  color: var(--text-sub);
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+
+.link-materi {
+  color: var(--accent-purple);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.link-materi:hover {
+  opacity: 0.8;
+}
+
+/* 7. Footer */
+footer {
+  text-align: center;
+  padding: 10rem;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-sub);
+  font-size: 0.85rem;
+}

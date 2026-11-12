@@ -1,0 +1,66 @@
+:root {
+  --bg-dark: #111827; /* aku ubah yah warna nya ke gini biar serasi dengan logo */
+  --card-bg: #0b1220;
+  --text-main: #f1f5f9;
+  --text-sub: #94a3b8;
+  --accent-purple: #e8e5f1;
+  --accent-cyan: #38bdf8; /* biru logo */
+  --border-color: rgba(148, 163, 184, 0.15);
+  --gradient-text: linear-gradient(135deg, #38bdf8, #e8e5f1);
+  --gradient-btn: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* buat reset, bintang ini buat select semua elemen ntar mastiin elemennya mulai dari titik nol */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  background-color: rgba(
+    11,
+    18,
+    32,
+    0.92
+  ); /* ini gw juga ubah header nya biar nyambung */
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-icon {
+  width: 600p;
+  height: 75px;
+  object-fit: contain;
+}
+
+.logo span {
+  color: var(--accent-purple);
+}

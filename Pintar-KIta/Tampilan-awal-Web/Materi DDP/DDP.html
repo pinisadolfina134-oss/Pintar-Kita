@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dasar - dasar Pemrograman</title>
+    <title>Dasar - dasar Pemrograman | PintarKita</title>
     <link rel="stylesheet" href="style_ddp.css" />
   </head>
 
@@ -17,123 +17,397 @@
         />
       </div>
       <nav>
+        <a href="../index.html">Home</a>
         <a href="../../Tampilan%20Help%20Web/help.html">Help</a>
         <a href="../../Tampilan%20Login%20Web/login.html">Login</a>
-        <a href="../index.html">Home</a>
       </nav>
     </header>
 
     <main>
       <section class="hero">
         <h1>Dasar-Dasar Pemrograman</h1>
-        <br />
-        <a href="#materi" class="btn-primary">Mulai Belajar</a>
+        <p class="hero-desc">
+          Pelajari konsep logika komputasi, sintaks dasar, hingga struktur data
+          dengan bahasa C secara terstruktur dan mudah dipahami.
+        </p>
+
+        <div class="search-section">
+          <div class="search-box">
+            <svg
+              class="search-icon"
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="text"
+              id="searchMateri"
+              placeholder="Cari materi pembelajaran (contoh: Array, Loop, If-Else)..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clearSearch"
+              class="clear-btn"
+              title="Hapus pencarian"
+              style="display: none"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
       </section>
 
       <section id="materi" class="materi-section">
-        <h2>Materi Dasar-Dasar Pemrograman</h2>
+        <div class="section-title-wrap">
+          <h2>Modul Pembelajaran</h2>
+          <span class="section-subtitle"
+            >Pilih materi yang ingin kamu pelajari di bawah ini</span
+          >
+        </div>
 
-        <div class="card-grid">
-          <article class="card">
-            <h3>Pengenalan Pemrograman</h3>
-            <p>
-              Kenali dulu apa itu pemrograman sebelum loncat ke hal-hal lain
-              yang lebih rumit tapi tetap menarik untuk dipelajari.
-            </p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Materi 1 - Pengenalan Pemrograman.pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
-          </article>
+        <div id="noResults" class="no-results" style="display: none">
+          <div class="no-results-icon">🔍</div>
+          <h3>Materi Tidak Ditemukan</h3>
+          <p>
+            Coba gunakan kata kunci lain seperti <em>Array</em>, <em>Loop</em>,
+            <em>Operator</em>, atau <em>Function</em>.
+          </p>
+        </div>
 
-          <article class="card">
-            <h3>Struktur Dasar Program</h3>
-            <p>Kita cari tahu dulu struktur yang membangun program kita.</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Struktur Dasar Program (1).pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
-          </article>
-
-          <article class="card">
-            <h3>Operator</h3>
-            <p>Pernah bayangin bikin kalkulator sendiri?</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Operator (1).pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
-          </article>
-          <article class="card">
-            <h3>Percabangan If-Else</h3>
-            <p>Pilih ini atau itu ya kira-kira?</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Percabangan If & If-else (1).pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
-          </article>
-
-          <article class="card">
-            <h3>Loop</h3>
-            <p>Kalian capek gak sih nulis kode yang sama berulang-ulang?</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Perulangan_C_for_while_dowhile.pptx"
-              class="link-materi"
-              >Buka Materi</a
-            >
+        <div class="card-grid" id="cardGrid">
+          <!-- Card 1 -->
+          <article
+            class="card card-ddp"
+            data-keywords="pengenalan pemrograman dasar komputer pengantar coding logic"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 01</span>
+              <span class="card-category">Konsep Dasar</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">💻</div>
+              <h3>Pengenalan Pemrograman</h3>
+              <p>
+                Kenali dulu apa itu pemrograman sebelum loncat ke hal-hal lain
+                yang lebih rumit tapi tetap menarik untuk dipelajari.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📄 Dokumen PDF</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Materi 1 - Pengenalan Pemrograman.pdf"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
           </article>
 
-          <article class="card">
-            <h3>Switch Case</h3>
-            <p>Kalau if-else dibuat lebih rapi jadinya gimana ya?</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Switch_Case_C.pptx"
-              class="link-materi"
-              >Buka Materi</a
-            >
-          </article>
-          <article class="card">
-            <h3>Array</h3>
-            <p>Buat apa sih pakai array? kan bisa pake variabel biasa aja.</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Array dalam bahasa C.pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
-          </article>
-
-          <article class="card">
-            <h3>Procedure & Function</h3>
-            <p>
-              Prosedur kalo dipanggil nengok, function kalo dipanggil jawab,
-              gitu deh intinya.
-            </p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Procedure dan Function.pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
+          <article
+            class="card card-ddp"
+            data-keywords="struktur dasar program main include sintaks header c bahasa c"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 02</span>
+              <span class="card-category">Sintaksis</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">⚙️</div>
+              <h3>Struktur Dasar Program</h3>
+              <p>
+                Kita cari tahu dulu struktur utama yang membangun program kita
+                agar dapat dieksekusi dengan baik.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📄 Dokumen PDF</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Struktur Dasar Program (1).pdf"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
           </article>
 
-          <article class="card">
-            <h3>Parameter & Argumen</h3>
-            <p>Parameter? Argumen? apaan nih?.</p>
-            <a
-              href="/Pintar-KIta/Tampilan-awal-Web/DDP/Procedure dan Function.pdf"
-              class="link-materi"
-              >Buka Materi</a
-            >
+          <article
+            class="card card-ddp"
+            data-keywords="operator aritmatika logika relasi matematika kalkulator tambah kali"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 03</span>
+              <span class="card-category">Aritmatika & Logika</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">➕</div>
+              <h3>Operator</h3>
+              <p>
+                Pernah bayangin bikin kalkulator sendiri? Pelajari operasi
+                aritmatika, logika, dan perbandingan nilai.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📄 Dokumen PDF</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Operator (1).pdf"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card card-ddp"
+            data-keywords="percabangan if else bersarang kondisi branching logika keputusan"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 04</span>
+              <span class="card-category">Kontrol Alur</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">🔀</div>
+              <h3>Percabangan If-Else</h3>
+              <p>
+                Pilih ini atau itu ya kira-kira? Pelajari cara kerja pengambilan
+                keputusan berdasarkan kondisi logika.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📄 Dokumen PDF</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Percabangan If & If-else (1).pdf"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card card-ddp"
+            data-keywords="loop perulangan for while do while iterasi pengulangan"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 05</span>
+              <span class="card-category">Perulangan</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">🔁</div>
+              <h3>Loop (Perulangan)</h3>
+              <p>
+                Kalian capek gak sih nulis kode berulang-ulang? Otomasi proses
+                dengan perulangan for, while, dan do-while.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📊 Slide Presentasi</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Perulangan_C_for_while_dowhile.pptx"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card card-ddp"
+            data-keywords="switch case break default seleksi menu kondisi pilihan"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 06</span>
+              <span class="card-category">Kontrol Alur</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">📑</div>
+              <h3>Switch Case</h3>
+              <p>
+                Kalau if-else dibuat lebih rapi dan terstruktur untuk banyak
+                pilihan opsi, jadinya switch-case!
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📊 Slide Presentasi</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Switch_Case_C.pptx"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card card-ddp card-highlighted"
+            data-keywords="array larik indeks data matriks list sekumpulan"
+          >
+            <div class="card-header-top">
+              <span class="card-badge badge-active">Modul 07</span>
+              <span class="card-category">Struktur Data</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon icon-active">📊</div>
+              <h3>Array (Larik)</h3>
+              <p>
+                Buat apa sih pakai array? kan bisa pake variabel biasa aja.
+                Pelajari konsep larik, indeks 0, dan matriks 2D!
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format tag-active">🌐 Web Interaktif</span>
+              <a href="Array/array.html" class="btn-materi btn-active"
+                >Pelajari Materi <span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card card-ddp"
+            data-keywords="procedure function prosedur fungsi void return subrutin modular"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 08</span>
+              <span class="card-category">Modularitas</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">📦</div>
+              <h3>Procedure & Function</h3>
+              <p>
+                Prosedur kalo dipanggil nengok, function kalo dipanggil jawab.
+                Pisahkan kode menjadi blok-blok modular.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📄 Dokumen PDF</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Procedure dan Function.pdf"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
+          </article>
+
+          <article
+            class="card card-ddp"
+            data-keywords="parameter argumen passing value reference masukan input fungsi"
+          >
+            <div class="card-header-top">
+              <span class="card-badge">Modul 09</span>
+              <span class="card-category">Modularitas</span>
+            </div>
+            <div class="card-body">
+              <div class="card-icon">📥</div>
+              <h3>Parameter & Argumen</h3>
+              <p>
+                Parameter? Argumen? Pelajari cara melewatkan data ke dalam
+                fungsi dan mengolah nilainya secara dinamis.
+              </p>
+            </div>
+            <div class="card-footer-action">
+              <span class="card-format">📄 Dokumen PDF</span>
+              <a
+                href="/Pintar-KIta/Tampilan-awal-Web/DDP/Procedure dan Function.pdf"
+                class="btn-materi"
+                >Buka Materi <span class="arrow">→</span></a
+              >
+            </div>
           </article>
         </div>
       </section>
     </main>
 
     <footer>
-      <a href="about.html" class="link-materi">About us</a>
-      <!-- nanti di isi biodata -->
+      <div class="footer-wrap">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a href="../../Tampilan About Us/about_us.html" class="link-footer"
+            >About us</a
+          >
+          •
+          <a href="../../Tampilan%20Help%20Web/help.html" class="link-footer"
+            >Help</a
+          >
+        </p>
+      </div>
     </footer>
+
+    <script>
+      const searchInput = document.getElementById("searchMateri");
+      const clearBtn = document.getElementById("clearSearch");
+      const searchStatus = document.getElementById("searchStatus");
+      const noResults = document.getElementById("noResults");
+      const cardGrid = document.getElementById("cardGrid");
+      const cards = document.querySelectorAll(".card-ddp");
+      const totalCards = cards.length;
+
+      searchInput.addEventListener("input", function () {
+        const query = this.value.trim().toLowerCase();
+
+        if (query.length > 0) {
+          clearBtn.style.display = "block";
+        } else {
+          clearBtn.style.display = "none";
+        }
+
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const title = card.querySelector("h3")
+            ? card.querySelector("h3").textContent.toLowerCase()
+            : "";
+          const desc = card.querySelector("p")
+            ? card.querySelector("p").textContent.toLowerCase()
+            : "";
+          const category = card.querySelector(".card-category")
+            ? card.querySelector(".card-category").textContent.toLowerCase()
+            : "";
+          const badge = card.querySelector(".card-badge")
+            ? card.querySelector(".card-badge").textContent.toLowerCase()
+            : "";
+          const keywords = card.getAttribute("data-keywords")
+            ? card.getAttribute("data-keywords").toLowerCase()
+            : "";
+
+          if (
+            title.includes(query) ||
+            desc.includes(query) ||
+            category.includes(query) ||
+            badge.includes(query) ||
+            keywords.includes(query)
+          ) {
+            card.style.display = "flex";
+            visibleCount++;
+          } else {
+            card.style.display = "none";
+          }
+        });
+
+        if (query === "") {
+          searchStatus.textContent = `Menampilkan seluruh ${totalCards} modul materi`;
+          noResults.style.display = "none";
+          cardGrid.style.display = "grid";
+        } else {
+          searchStatus.textContent = `Ditemukan ${visibleCount} dari ${totalCards} modul materi`;
+          if (visibleCount === 0) {
+            noResults.style.display = "block";
+            cardGrid.style.display = "none";
+          } else {
+            noResults.style.display = "none";
+            cardGrid.style.display = "grid";
+          }
+        }
+      });
+
+      clearBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        searchInput.dispatchEvent(new Event("input"));
+        searchInput.focus();
+      });
+    </script>
   </body>
 </html>

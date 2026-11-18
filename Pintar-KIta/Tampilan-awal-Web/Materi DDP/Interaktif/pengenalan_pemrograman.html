@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi Pengenalan Pemrograman & Algoritma - Dasar-Dasar Pemrograman | PintarKita</title>
+    <link rel="stylesheet" href="style_materi.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../assets/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../DDP.html">Materi DDP</a>
+        <a href="../../../Tampilan%20Help%20Web/help.html">Help</a>
+        <a href="../../../Tampilan%20Login%20Web/login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator">/</span>
+        <span class="current">Pengenalan Pemrograman</span>
+      </nav>
+
+      <!-- Header Materi / Hero Banner -->
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman • Pertemuan 1</span>
+        <h1>Pengenalan <span>Pemrograman & Algoritma</span></h1>
+        <p class="hero-desc">
+          Pahami fondasi logika pemrograman mulai dari perancangan algoritma, penulisan pseudocode, simbol flowchart, hingga cara komputer menerjemahkan kode menjadi bahasa mesin.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 20 Menit</span>
+          <span class="meta-item">Tingkat: Pemula</span>
+          <span class="meta-item">Bahasa: Logika / Algoritma</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h3>Daftar Isi Materi</h3>
+            <ul class="toc-list">
+              <li><a href="#pemrograman">1. Apa Itu Pemrograman?</a></li>
+              <li><a href="#algoritma">2. Apa Itu Algoritma?</a></li>
+              <li><a href="#representasi">3. Tiga Representasi Algoritma</a></li>
+              <li><a href="#pseudocode">4. Merancang Pseudocode</a></li>
+              <li><a href="#flowchart">5. Simbol & Contoh Flowchart</a></li>
+              <li><a href="#variabel-tipedata">6. Variabel & Tipe Data</a></li>
+              <li><a href="#struktur-logika">7. Tiga Struktur Logika Utama</a></li>
+              <li><a href="#cara-kerja-komputer">8. Compiler vs Interpreter</a></li>
+              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+              <li><a href="#latihan">10. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <section id="pemrograman" class="content-section">
+            <h2>1. Apa Itu Pemrograman?</h2>
+            <p>
+              <strong>Pemrograman</strong> adalah proses menulis, merancang, dan
+              memelihara serangkaian instruksi sistematis agar komputer dapat
+              menjalankan tugas tertentu secara otomatis.
+            </p>
+            <p>
+              Sementara itu, <strong>Bahasa Pemrograman</strong> merupakan alat
+              komunikasi formal antara manusia dan komputer—seperti Bahasa C,
+              Python, atau Java—yang menjembatani logika manusia agar dapat
+              dipahami oleh mesin.
+            </p>
+
+            <div class="visual-diagram">
+              <h4>Alur Komunikasi Manusia dengan Komputer</h4>
+              <div class="flow-pipeline">
+                <div class="flow-node">
+                  <strong>Programmer</strong>
+                  <span>Merancang solusi & logika</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight-amber">
+                  <strong>Kode Program</strong>
+                  <span>Instruksi dalam Bahasa C</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight-green">
+                  <strong>Komputer</strong>
+                  <span>Mengeksekusi tugas</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="algoritma" class="content-section">
+            <h2>2. Apa Itu Algoritma?</h2>
+            <p>
+              <strong>Algoritma</strong> adalah urutan langkah-langkah logis dan
+              sistematis untuk memecahkan suatu masalah. Algoritma berperan
+              sebagai <strong>cetak biru (blueprint)</strong> sebelum baris kode
+              pertama ditulis.
+            </p>
+
+            <div class="analogi-card">
+              <div class="analogi-icon">💡</div>
+              <div>
+                <h4>Analogi Dunia Nyata: Resep Masakan</h4>
+                <p>
+                  Sebelum koki memasak hidangan, ia mengikuti resep langkah demi
+                  langkah dari menyiapkan bahan hingga menyajikan makanan. Jika
+                  urutan langkah terbalik (misalnya menggoreng sebelum
+                  menyalakan kompor), hasilnya gagal. Begitu pula algoritma
+                  dalam program komputer!
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="representasi" class="content-section">
+            <h2>3. Tiga Bentuk Representasi Algoritma</h2>
+            <p>
+              Sebelum dituangkan ke dalam bahasa pemrograman, sebuah algoritma
+              umumnya melewati tiga tahapan representasi dari abstrak menuju
+              visual:
+            </p>
+
+            <div class="concept-grid">
+              <div class="concept-card">
+                <h4>1. Ide (Abstrak)</h4>
+                <p>
+                  Gagasan solusi awal yang masih berada di dalam pikiran manusia
+                  untuk menyelesaikan masalah tertentu.
+                </p>
+              </div>
+              <div class="concept-card">
+                <h4>2. Pseudocode (Teks)</h4>
+                <p>
+                  Penulisan langkah-langkah logis menggunakan bahasa manusia
+                  sehari-hari yang terstruktur tanpa terikat aturan sintaksis
+                  komputer.
+                </p>
+              </div>
+              <div class="concept-card">
+                <h4>3. Flowchart (Visual)</h4>
+                <p>
+                  Peta visual atau diagram alir yang menggambarkan urutan proses
+                  dan cabang keputusan secara grafis.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="pseudocode" class="content-section">
+            <h2>4. Merancang Pseudocode</h2>
+            <p>
+              <strong>Pseudocode</strong> memudahkan programmer fokus pada alur
+              logika tanpa pusing memikirkan tanda titik koma (<code>;</code>)
+              atau aturan ketat bahasa pemrograman tertentu.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Pseudocode: Logika Mengecek Lapar</span>
+              <pre><code>1. Mulai
+2. Cek apakah perut terasa lapar
+3. Jika ya, makan terlebih dahulu
+4. Jika tidak, lanjut bekerja
+5. Selesai</code></pre>
+            </div>
+          </section>
+
+          <section id="flowchart" class="content-section">
+            <h2>5. Simbol & Contoh Flowchart</h2>
+            <p>
+              <strong>Flowchart</strong> menggunakan simbol-simbol standar
+              internasional untuk memvisualisasikan aliran eksekusi program:
+            </p>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Nama Simbol</th>
+                    <th>Bentuk Visual</th>
+                    <th>Fungsi Utama</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Terminator</strong></td>
+                    <td>Oval / Kapsul</td>
+                    <td>Menandai titik <strong>Mulai</strong> dan <strong>Selesai</strong> program.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Input / Output</strong></td>
+                    <td>Jajar Genjang</td>
+                    <td>Menerima masukan data (input) atau menampilkan hasil (output).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Proses</strong></td>
+                    <td>Persegi Panjang</td>
+                    <td>Menjalankan tindakan, pengolahan data, atau perhitungan matematika.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Keputusan (Decision)</strong></td>
+                    <td>Belah Ketupat (Diamond)</td>
+                    <td>Mengevaluasi kondisi logika bercabang (<strong>Ya</strong> atau <strong>Tidak</strong>).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="visual-diagram">
+              <h4>Contoh Alur Flowchart: Mengecek Kelulusan (Nilai &gt; 70)</h4>
+              <div class="flow-pipeline">
+                <div class="flow-node">
+                  <strong>[Mulai]</strong>
+                  <span>Terminator Awal</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node">
+                  <strong>Masukkan Nilai</strong>
+                  <span>Input Data</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight-amber">
+                  <strong>Nilai &gt; 70 ?</strong>
+                  <span>Keputusan (Ya / Tidak)</span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node highlight-green">
+                  <strong>Ya: Lulus | Tidak: Tidak Lulus</strong>
+                  <span>Output → [Selesai]</span>
+                </div>
+              </div>
+              <p class="diagram-caption">
+                * Jika kondisi Nilai &gt; 70 bernilai Ya, program menampilkan "Lulus"; jika Tidak, menampilkan "Tidak Lulus", lalu menuju Selesai.
+              </p>
+            </div>
+          </section>
+
+          <section id="variabel-tipedata" class="content-section">
+            <h2>6. Variabel & Tipe Data Dasar</h2>
+            <p>
+              <strong>Variabel</strong> adalah wadah penyimpanan sementara di
+              dalam memori komputer yang memiliki nama label tertentu (misalnya
+              variabel bernama <code>Skor</code> berisi nilai <code>100</code>).
+            </p>
+            <p>
+              Setiap variabel memiliki <strong>Tipe Data</strong> yang
+              menentukan jenis nilai yang boleh disimpan di dalamnya:
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <strong>Teks (String):</strong> Menyimpan kumpulan karakter atau
+                kalimat. Contoh: <code>"Budi"</code>, <code>"123"</code>,
+                <code>"Halo Dunia"</code>.
+              </li>
+              <li>
+                <strong>Angka (Integer / Float):</strong> Menyimpan nilai
+                numerik untuk perhitungan. Contoh bilangan bulat:
+                <code>70</code>, bilangan desimal: <code>3.14</code>.
+              </li>
+              <li>
+                <strong>Logika (Boolean):</strong> Menyimpan nilai kebenaran
+                logika, yaitu <code>Benar (True)</code> atau
+                <code>Salah (False)</code>.
+              </li>
+            </ul>
+          </section>
+
+          <section id="struktur-logika" class="content-section">
+            <h2>7. Tiga Struktur Logika Utama</h2>
+            <p>
+              Semua program komputer—dari aplikasi sederhana hingga kecerdasan
+              buatan—dibangun menggunakan kombinasi tiga struktur logika dasar:
+            </p>
+
+            <div class="concept-grid">
+              <div class="concept-card">
+                <h4>1. Runtunan (Sequence)</h4>
+                <p>
+                  Struktur paling dasar di mana komputer mengeksekusi instruksi
+                  secara linear, berurutan baris demi baris dari atas ke bawah
+                  tanpa ada yang terlewat.
+                </p>
+              </div>
+              <div class="concept-card">
+                <h4>2. Percabangan (Branching)</h4>
+                <p>
+                  Pengambilan keputusan di tengah eksekusi. Komputer menyeleksi
+                  jalur instruksi mana yang dijalankan berdasarkan kondisi
+                  (Benar atau Salah).
+                </p>
+              </div>
+              <div class="concept-card">
+                <h4>3. Perulangan (Looping)</h4>
+                <p>
+                  Otomatisasi tugas repetitif dengan menjalankan blok instruksi
+                  yang sama berulang kali selama suatu kondisi masih terpenuhi.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="cara-kerja-komputer" class="content-section">
+            <h2>8. Cara Kerja Komputer: Compiler vs Interpreter</h2>
+            <p>
+              Prosesor komputer tidak memahami kode manusia secara langsung. Ia
+              hanya mengenali sinyal elektrik <strong>biner (0 dan 1)</strong>.
+              Oleh karena itu, kode program harus diterjemahkan menjadi
+              <strong>Bahasa Mesin</strong> (misalnya <code>01010011 01101111</code>)
+              melalui penerjemah:
+            </p>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Aspek</th>
+                    <th>Compiler (Kompilator)</th>
+                    <th>Interpreter</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Cara Proses</strong></td>
+                    <td>Menerjemahkan seluruh kode program sekaligus sebelum dijalankan.</td>
+                    <td>Menerjemahkan dan mengeksekusi kode baris demi baris saat berjalan.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Metafora</strong></td>
+                    <td>Menerjemahkan satu buku utuh terlebih dahulu sebelum dibaca.</td>
+                    <td>Penerjemah langsung (<em>live</em>) saat presentasi berlangsung.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Kelebihan</strong></td>
+                    <td>Performa eksekusi program jauh lebih cepat.</td>
+                    <td>Deteksi error lebih cepat dan praktis untuk pemula.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Contoh Bahasa</strong></td>
+                    <td><code>C</code>, <code>C++</code>, <code>Java</code></td>
+                    <td><code>Python</code>, <code>JavaScript</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>9. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>Algoritma adalah Fondasi</strong>
+                  <p>
+                    Pemrograman bukan sekadar menghafal sintaksis, melainkan
+                    melatih urutan logika pemecahan masalah.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong>Pseudocode & Flowchart</strong>
+                  <p>
+                    Membantu merancang cetak biru program dalam bentuk teks
+                    sederhana maupun diagram visual sebelum ngoding.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>3 Logika Pemrograman</strong>
+                  <p>
+                    Setiap alur program disusun dari Runtunan (Sequence),
+                    Percabangan (Branching), dan Perulangan (Looping).
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Penerjemah Bahasa Mesin</strong>
+                  <p>
+                    Bahasa C menggunakan Compiler untuk menerjemahkan kode
+                    manusia menjadi instruksi biner 0 dan 1.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>10. Uji Pemahaman</h2>
+            <p>
+              Uji pemahamanmu mengenai konsep dasar algoritma dan pemrograman:
+            </p>
+
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Simbol flowchart manakah yang digunakan untuk mengevaluasi
+                  kondisi seperti <code>Apakah Nilai &gt; 70?</code> dengan dua
+                  cabang jawaban Ya atau Tidak?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Simbol Keputusan (Decision / Belah Ketupat)</strong>
+                    <p>
+                      Belah ketupat digunakan untuk percabangan logika yang
+                      menghasilkan dua jalur keputusan (Ya/True atau Tidak/False).
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 2:</h4>
+                <p>
+                  Mengapa program yang ditulis dalam Bahasa C harus melewati
+                  proses kompilasi (Compiler) sebelum dijalankan oleh prosesor?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Karena prosesor hanya memahami bahasa mesin (biner 0 dan 1).</strong>
+                    <p>
+                      Compiler menerjemahkan seluruh kode sumber Bahasa C
+                      menjadi kode mesin biner agar dapat dieksekusi langsung
+                      oleh perangkat keras komputer.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination">
+            <a href="../DDP.html" class="btn-nav btn-prev">
+              <span class="nav-arrow">←</span>
+              <div>
+                <span class="nav-sub">Kembali ke Daftar</span>
+                <span class="nav-title">Menu Materi DDP</span>
+              </div>
+            </a>
+            <a href="struktur_dasar.html" class="btn-nav btn-next">
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Struktur Dasar Program C</span>
+              </div>
+              <span class="nav-arrow">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a href="../../../Tampilan About Us/about_us.html" class="link-footer"
+            >About Us</a
+          >
+          •
+          <a href="../../../Tampilan%20Help%20Web/help.html" class="link-footer"
+            >Pusat Bantuan</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

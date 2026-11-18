@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi Operator dalam Bahasa C - Dasar-Dasar Pemrograman | PintarKita</title>
+    <link rel="stylesheet" href="style_materi.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../assets/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../DDP.html">Materi DDP</a>
+        <a href="../../../Tampilan%20Help%20Web/help.html">Help</a>
+        <a href="../../../Tampilan%20Login%20Web/login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator">/</span>
+        <span class="current">Operator dalam Bahasa C</span>
+      </nav>
+
+      <!-- Header Materi / Hero Banner -->
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman • Pertemuan 3</span>
+        <h1>Menguasai <span>Operator Bahasa C</span></h1>
+        <p class="hero-desc">
+          Pelajari cara melakukan perhitungan matematis, membandingkan nilai, memperbarui isi variabel, dan menyusun logika kondisi menggunakan empat jenis operator utama dalam C.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 20 Menit</span>
+          <span class="meta-item">Tingkat: Pemula</span>
+          <span class="meta-item">Bahasa: C</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h3>Daftar Isi Materi</h3>
+            <ul class="toc-list">
+              <li><a href="#pengantar">1. Pengantar & Jenis Operator</a></li>
+              <li><a href="#aritmatika">2. Operator Aritmatika</a></li>
+              <li><a href="#increment-decrement">3. Increment & Decrement</a></li>
+              <li><a href="#perbandingan">4. Operator Perbandingan</a></li>
+              <li><a href="#penugasan">5. Operator Penugasan</a></li>
+              <li><a href="#logika">6. Operator Logika</a></li>
+              <li><a href="#tabel-kebenaran">7. Tabel Kebenaran</a></li>
+              <li><a href="#studi-kasus">8. Contoh Program</a></li>
+              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+              <li><a href="#latihan">10. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <section id="pengantar" class="content-section">
+            <h2>1. Pengantar & Jenis-Jenis Operator</h2>
+            <p>
+              <strong>Operator</strong> adalah simbol khusus dalam Bahasa C yang
+              memberi tahu compiler untuk melakukan operasi matematis,
+              perbandingan, penugasan nilai, maupun evaluasi logika terhadap
+              satu atau lebih nilai (<em>operand</em>).
+            </p>
+
+            <div class="concept-grid">
+              <div class="concept-card">
+                <h4>01. Operator Aritmatika</h4>
+                <p>Melakukan operasi hitung matematika dasar serta penambahan/pengurangan 1 nilai.</p>
+              </div>
+              <div class="concept-card">
+                <h4>02. Operator Perbandingan</h4>
+                <p>Membandingkan dua nilai untuk menghasilkan kondisi benar (1) atau salah (0).</p>
+              </div>
+              <div class="concept-card">
+                <h4>03. Operator Penugasan</h4>
+                <p>Memberikan atau memperbarui nilai ke dalam sebuah variabel secara ringkas.</p>
+              </div>
+              <div class="concept-card">
+                <h4>04. Operator Logika</h4>
+                <p>Menggabungkan atau membalikkan dua atau lebih kondisi logika (AND, OR, NOT).</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="aritmatika" class="content-section">
+            <h2>2. Operator Aritmatika</h2>
+            <p>
+              Digunakan untuk kalkulasi numerik pada variabel bertipe
+              <code>int</code> maupun <code>float</code>:
+            </p>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Operator</th>
+                    <th>Nama Operasi</th>
+                    <th>Contoh</th>
+                    <th>Keterangan (Jika a = 10, b = 3)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>+</code></td>
+                    <td>Penjumlahan</td>
+                    <td><code>a + b</code></td>
+                    <td>Hasil: <code>13</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>-</code></td>
+                    <td>Pengurangan</td>
+                    <td><code>a - b</code></td>
+                    <td>Hasil: <code>7</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>*</code></td>
+                    <td>Perkalian</td>
+                    <td><code>a * b</code></td>
+                    <td>Hasil: <code>30</code></td>
+                  </tr>
+                  <tr>
+                    <td><code>/</code></td>
+                    <td>Pembagian</td>
+                    <td><code>a / b</code></td>
+                    <td>Hasil: <code>3</code> (pembagian bulat jika keduanya <code>int</code>)</td>
+                  </tr>
+                  <tr>
+                    <td><code>%</code></td>
+                    <td>Modulus (Sisa Bagi)</td>
+                    <td><code>a % b</code></td>
+                    <td>Hasil: <code>1</code> (sisa pembagian 10 dibagi 3)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="increment-decrement" class="content-section">
+            <h2>3. Increment (++) & Decrement (--)</h2>
+            <p>
+              Operator <strong>Increment (<code>++</code>)</strong> menambah nilai
+              variabel sebanyak 1, sedangkan <strong>Decrement (<code>--</code>)</strong>
+              mengurangi nilai variabel sebanyak 1. Keduanya memiliki dua mode
+              eksekusi:
+            </p>
+
+            <div class="comparison-grid">
+              <div class="code-box good-practice">
+                <span class="code-label">Prefix (++a / --a): Ubah Dulu, Baru Pakai</span>
+                <pre><code>int a = 5;
+int hasil = ++a;
+// a ditambah jadi 6 dulu, lalu diberikan ke hasil
+// hasil = 6, a = 6</code></pre>
+              </div>
+              <div class="code-box">
+                <span class="code-label">Postfix (a++ / a--): Pakai Dulu, Baru Ubah</span>
+                <pre><code>int a = 5;
+int hasil = a++;
+// nilai a (5) dipakai dulu untuk hasil, lalu a jadi 6
+// hasil = 5, a = 6</code></pre>
+              </div>
+            </div>
+          </section>
+
+          <section id="perbandingan" class="content-section">
+            <h2>4. Operator Perbandingan (Relasional)</h2>
+            <p>
+              Digunakan untuk mengecek hubungan antara dua nilai. Dalam Bahasa C,
+              hasil perbandingan bernilai <strong><code>1</code> (True / Benar)</strong>
+              atau <strong><code>0</code> (False / Salah)</strong>.
+            </p>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Operator</th>
+                    <th>Arti</th>
+                    <th>Penulisan Salah</th>
+                    <th>Contoh (a = 5, b = 10)</th>
+                    <th>Hasil</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>==</code></td>
+                    <td>Sama dengan</td>
+                    <td><code>=</code></td>
+                    <td><code>a == b</code></td>
+                    <td><span class="badge-false">False (0)</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>!=</code></td>
+                    <td>Tidak sama dengan</td>
+                    <td><code>≠</code>, <code>&lt;&gt;</code></td>
+                    <td><code>a != b</code></td>
+                    <td><span class="badge-true">True (1)</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&gt;</code></td>
+                    <td>Lebih besar dari</td>
+                    <td><code>&gt;&gt;</code></td>
+                    <td><code>a &gt; b</code></td>
+                    <td><span class="badge-false">False (0)</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;</code></td>
+                    <td>Lebih kecil dari</td>
+                    <td><code>&lt;&lt;</code></td>
+                    <td><code>a &lt; b</code></td>
+                    <td><span class="badge-true">True (1)</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&gt;=</code></td>
+                    <td>Lebih besar atau sama dengan</td>
+                    <td><code>=&gt;</code></td>
+                    <td><code>a &gt;= b</code></td>
+                    <td><span class="badge-false">False (0)</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>&lt;=</code></td>
+                    <td>Lebih kecil atau sama dengan</td>
+                    <td><code>=&lt;</code></td>
+                    <td><code>a &lt;= b</code></td>
+                    <td><span class="badge-true">True (1)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="penugasan" class="content-section">
+            <h2>5. Operator Penugasan (Assignment)</h2>
+            <p>
+              Operator penugasan menyimpan nilai dari sisi kanan ke variabel di
+              sisi kiri (<code>variabel = nilai;</code>). Bahasa C menyediakan
+              bentuk gabungan agar penulisan operasi berulang jauh lebih ringkas:
+            </p>
+
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Operator</th>
+                    <th>Contoh</th>
+                    <th>Sama Seperti</th>
+                    <th>Arti & Simulasi Beruntun</th>
+                    <th>Nilai Akhir <code>a</code></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>=</code></td>
+                    <td><code>a = 10;</code></td>
+                    <td><code>a = 10</code></td>
+                    <td>Memberi nilai awal 10 ke variabel <code>a</code></td>
+                    <td><strong>10</strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>+=</code></td>
+                    <td><code>a += 5;</code></td>
+                    <td><code>a = a + 5</code></td>
+                    <td>Menambah 5 ke nilai <code>a</code> (10 + 5)</td>
+                    <td><strong>15</strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>-=</code></td>
+                    <td><code>a -= 3;</code></td>
+                    <td><code>a = a - 3</code></td>
+                    <td>Mengurangi nilai <code>a</code> dengan 3 (15 - 3)</td>
+                    <td><strong>12</strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>*=</code></td>
+                    <td><code>a *= 2;</code></td>
+                    <td><code>a = a * 2</code></td>
+                    <td>Mengalikan nilai <code>a</code> dengan 2 (12 * 2)</td>
+                    <td><strong>24</strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>/=</code></td>
+                    <td><code>a /= 4;</code></td>
+                    <td><code>a = a / 4</code></td>
+                    <td>Membagi nilai <code>a</code> dengan 4 (24 / 4)</td>
+                    <td><strong>6</strong></td>
+                  </tr>
+                  <tr>
+                    <td><code>%=</code></td>
+                    <td><code>a %= 3;</code></td>
+                    <td><code>a = a % 3</code></td>
+                    <td>Menyimpan sisa bagi <code>a</code> dengan 3 (6 % 3)</td>
+                    <td><strong>0</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="logika" class="content-section">
+            <h2>6. Operator Logika (AND, OR, NOT)</h2>
+            <p>
+              Digunakan untuk menggabungkan beberapa ekspresi perbandingan
+              sekaligus dalam pengambilan keputusan:
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <strong><code>&amp;&amp;</code> (AND / Dan):</strong> Bernilai
+                <code>1</code> (Benar) <strong>hanya jika kedua kondisi bernilai benar</strong>.
+                Jika salah satu saja salah, hasilnya <code>0</code> (Salah).
+              </li>
+              <li>
+                <strong><code>||</code> (OR / Atau):</strong> Bernilai
+                <code>1</code> (Benar) <strong>jika minimal salah satu kondisi benar</strong>.
+                Hanya bernilai <code>0</code> jika keduanya salah.
+              </li>
+              <li>
+                <strong><code>!</code> (NOT / Tidak):</strong> Membalik nilai
+                logika. Kondisi <code>1</code> (Benar) dibalik menjadi
+                <code>0</code> (Salah), dan sebaliknya. (Ingat: <code>!</code>
+                berbeda dengan <code>!=</code>).
+              </li>
+            </ul>
+
+            <div class="analogi-card">
+              <div class="analogi-icon">🧠</div>
+              <div>
+                <h4>Analogi Logika Sehari-hari</h4>
+                <p>
+                  <strong>AND:</strong> "Saya berangkat kuliah jika hujan tidak turun
+                  <strong>DAN (&amp;&amp;)</strong> saya punya kendaraan." (Keduanya wajib terpenuhi).<br />
+                  <strong>OR:</strong> "Saya membuka catatan jika ada kuliah Matematika Diskrit
+                  <strong>ATAU (||)</strong> Dasar Pemrograman." (Cukup salah satu terpenuhi).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="tabel-kebenaran" class="content-section">
+            <h2>7. Tabel Kebenaran (Truth Table)</h2>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Kondisi A</th>
+                    <th>Kondisi B</th>
+                    <th>A &amp;&amp; B (AND)</th>
+                    <th>A || B (OR)</th>
+                    <th>!A (NOT A)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-false">Salah (0)</span></td>
+                    <td><span class="badge-true">Benar (1)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="studi-kasus" class="content-section">
+            <h2>8. Contoh Program Lengkap</h2>
+            <div class="code-box">
+              <span class="code-label">Demonstrasi Operator Aritmatika, Perbandingan & Logika</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10, b = 3;
+
+    printf("Modulus 10 %% 3 = %d
+", a % b);           // Output: 1
+    printf("Apakah a &gt; b? %d
+", a &gt; b);               // Output: 1 (True)
+    printf("Logika AND: %d
+", (a &gt; 5) &amp;&amp; (b &lt; 2));    // Output: 0 (False)
+    printf("Logika OR : %d
+", (a &gt; 5) || (b &lt; 2));    // Output: 1 (True)
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>9. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>Aritmatika & Modulus</strong>
+                  <p>
+                    Gunakan <code>%</code> untuk mencari sisa pembagian bulat
+                    (sangat berguna mengecek bilangan genap/ganjil).
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong>Prefix vs Postfix</strong>
+                  <p>
+                    <code>++a</code> menambah sebelum nilai dipakai;
+                    <code>a++</code> memakai nilai dulu baru menambahnya.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>Bedakan = dan ==</strong>
+                  <p>
+                    <code>=</code> adalah operator penugasan nilai, sedangkan
+                    <code>==</code> adalah operator perbandingan kesamaan.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Logika 1 dan 0</strong>
+                  <p>
+                    <code>&amp;&amp;</code> butuh semua syarat benar,
+                    <code>||</code> butuh minimal satu benar, <code>!</code>
+                    membalik nilai kebenaran.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>10. Uji Pemahaman</h2>
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Jika <code>int x = 17;</code>, berapakah hasil dari operasi
+                  modulus <code>x % 5</code>?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: 2</strong>
+                    <p>
+                      17 dibagi 5 menghasilkan 3 dengan sisa pembagian sebesar 2.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 2:</h4>
+                <p>
+                  Berapakah nilai logika (1 atau 0) dari ekspresi
+                  <code>!(5 == 5) || (3 &lt; 10)</code>?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: 1 (True / Benar)</strong>
+                    <p>
+                      <code>!(5 == 5)</code> bernilai <code>0</code>, namun
+                      <code>(3 &lt; 10)</code> bernilai <code>1</code>. Dengan
+                      operator OR (<code>||</code>), <code>0 || 1</code>
+                      menghasilkan <code>1</code>.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination">
+            <a href="struktur_dasar.html" class="btn-nav btn-prev">
+              <span class="nav-arrow">←</span>
+              <div>
+                <span class="nav-sub">Materi Sebelumnya</span>
+                <span class="nav-title">Struktur Dasar Program C</span>
+              </div>
+            </a>
+            <a href="percabangan_if.html" class="btn-nav btn-next">
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Percabangan if & if-else</span>
+              </div>
+              <span class="nav-arrow">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a href="../../../Tampilan About Us/about_us.html" class="link-footer"
+            >About Us</a
+          >
+          •
+          <a href="../../../Tampilan%20Help%20Web/help.html" class="link-footer"
+            >Pusat Bantuan</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

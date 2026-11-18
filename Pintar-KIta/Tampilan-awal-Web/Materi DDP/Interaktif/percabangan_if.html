@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi Percabangan if & if-else - Dasar-Dasar Pemrograman | PintarKita</title>
+    <link rel="stylesheet" href="style_materi.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../assets/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../DDP.html">Materi DDP</a>
+        <a href="../../../Tampilan%20Help%20Web/help.html">Help</a>
+        <a href="../../../Tampilan%20Login%20Web/login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator">/</span>
+        <span class="current">Percabangan if & if-else</span>
+      </nav>
+
+      <!-- Header Materi / Hero Banner -->
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman • Pertemuan 4</span>
+        <h1>Percabangan <span>if dan if-else</span></h1>
+        <p class="hero-desc">
+          Beri kemampuan program untuk mengambil keputusan cerdas berdasarkan evaluasi kondisi logika menggunakan pernyataan if, if-else, if-else-if, dan nested if.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 20 Menit</span>
+          <span class="meta-item">Tingkat: Dasar</span>
+          <span class="meta-item">Bahasa: C</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h3>Daftar Isi Materi</h3>
+            <ul class="toc-list">
+              <li><a href="#konsep">1. Konsep Pengambilan Keputusan</a></li>
+              <li><a href="#if-tunggal">2. Pernyataan if</a></li>
+              <li><a href="#if-else">3. Pernyataan if-else</a></li>
+              <li><a href="#if-else-if">4. Pernyataan if-else-if</a></li>
+              <li><a href="#nested-if">5. Nested if (Bersarang)</a></li>
+              <li><a href="#panduan">6. Panduan Memilih Percabangan</a></li>
+              <li><a href="#studi-kasus">7. Studi Kasus Lengkap</a></li>
+              <li><a href="#rangkuman">8. Rangkuman Materi</a></li>
+              <li><a href="#latihan">9. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <section id="konsep" class="content-section">
+            <h2>1. Konsep Pengambilan Keputusan</h2>
+            <p>
+              Meskipun secara bawaan komputer mengeksekusi kode secara berurutan
+              dari atas ke bawah (<em>Runtunan / Sequence</em>), struktur
+              <strong>Percabangan (Branching)</strong> memungkinkan program
+              memilih jalur eksekusi berbeda berdasarkan evaluasi kondisi
+              (<strong>Benar / True</strong> atau <strong>Salah / False</strong>).
+            </p>
+
+            <div class="analogi-card">
+              <div class="analogi-icon">☂️</div>
+              <div>
+                <h4>Analogi Sehari-hari: Apakah di Luar Hujan?</h4>
+                <p>
+                  <strong>Kondisi:</strong> Apakah di luar sedang hujan?<br />
+                  • Jika <strong>Ya (True)</strong> → Bawa payung.<br />
+                  • Jika <strong>Tidak (False)</strong> → Jalan terus tanpa payung.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="if-tunggal" class="content-section">
+            <h2>2. Pernyataan if (Satu Kondisi Tunggal)</h2>
+            <p>
+              Struktur percabangan paling sederhana yang hanya mengecek satu
+              syarat mutlak. Jika kondisi bernilai <strong>True</strong>, blok
+              kode di dalam <code>{ }</code> dijalankan; jika <strong>False</strong>,
+              blok tersebut dilewati begitu saja.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Kode: Pernyataan if</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int nilai = 80;
+
+    // Komputer mengecek kondisi ini
+    if (nilai &gt; 75) {
+        printf("Selamat, Anda Lulus!
+");
+    }
+
+    printf("Program selesai dijalankan.
+");
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="if-else" class="content-section">
+            <h2>3. Pernyataan if-else (Dua Jalur Alternatif)</h2>
+            <p>
+              Digunakan ketika kita membutuhkan aksi cadangan apabila kondisi
+              utama tidak terpenuhi. Jalur <code>if</code> berjalan saat kondisi
+              <strong>Benar</strong>, sedangkan jalur <code>else</code> berjalan
+              saat kondisi <strong>Salah</strong>.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Kode: Pernyataan if-else</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int nilai = 60;
+
+    if (nilai &gt; 75) {
+        printf("Selamat, Anda Lulus!
+");
+    } else {
+        // Jalur alternatif karena 60 TIDAK lebih dari 75
+        printf("Maaf, Anda harus Remedial.
+");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="if-else-if" class="content-section">
+            <h2>4. Pernyataan if-else-if (Pilihan Berganda)</h2>
+            <p>
+              Digunakan saat terdapat lebih dari dua pilihan kondisi yang saling
+              eksklusif (hanya satu jalur yang akan dipilih). Komputer mengecek
+              kondisi secara berurutan dari atas ke bawah; begitu menemukan satu
+              yang <strong>Benar</strong>, bloknya dieksekusi dan sisa kondisi
+              di bawahnya diabaikan.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Kode: Penentuan Grade Nilai</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int nilai = 82;
+
+    if (nilai &gt;= 85) {
+        printf("Grade: A
+");
+    } else if (nilai &gt;= 70) {
+        printf("Grade: B
+"); // Baris ini dijalankan karena 82 &gt;= 70
+    } else {
+        printf("Grade: C
+");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="nested-if" class="content-section">
+            <h2>5. Nested if (Percabangan Bersarang)</h2>
+            <p>
+              <strong>Nested if</strong> terjadi ketika kita menempatkan
+              pernyataan <code>if</code> di dalam blok <code>if</code> lainnya
+              untuk mengecek syarat yang berlapis atau berjenjang.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Kode: Syarat Umur & Kepemilikan SIM</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int umur = 20;
+    int punya_sim = 1; // 1 berarti True dalam Bahasa C
+
+    if (umur &gt;= 17) {
+        // Syarat tahap 1 lolos, lanjut cek syarat tahap 2
+        if (punya_sim == 1) {
+            printf("Boleh mengemudi.
+");
+        } else {
+            printf("Belum boleh mengemudi (belum punya SIM).
+");
+        }
+    } else {
+        printf("Umur belum cukup.
+");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="panduan" class="content-section">
+            <h2>6. Panduan Memilih Struktur Percabangan</h2>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Jenis Percabangan</th>
+                    <th>Jumlah Kondisi</th>
+                    <th>Kapan Digunakan?</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>if</code></td>
+                    <td>1 kondisi tunggal</td>
+                    <td>Mengecek satu syarat mutlak (eksekusi opsional jika terpenuhi).</td>
+                  </tr>
+                  <tr>
+                    <td><code>if-else</code></td>
+                    <td>2 jalur alternatif</td>
+                    <td>Menentukan dua hasil berlawanan seperti Lulus/Gagal atau Ya/Tidak.</td>
+                  </tr>
+                  <tr>
+                    <td><code>if-else-if</code></td>
+                    <td>&gt; 2 pilihan eksklusif</td>
+                    <td>Menentukan rentang nilai atau klasifikasi bertingkat (contoh: Grade A–D).</td>
+                  </tr>
+                  <tr>
+                    <td><code>Nested if</code></td>
+                    <td>Keputusan berlapis</td>
+                    <td>Syarat berjenjang (harus lolos syarat pertama dulu untuk mengecek syarat kedua).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="studi-kasus" class="content-section">
+            <h2>7. Studi Kasus: Cek Bilangan Positif, Negatif, atau Nol</h2>
+            <div class="code-box">
+              <span class="code-label">Program Klasifikasi Angka Input Pengguna</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int angka;
+    printf("Masukkan sebuah bilangan bulat: ");
+    scanf("%d", &amp;angka);
+
+    if (angka &gt; 0) {
+        printf("%d adalah bilangan POSITIF.
+", angka);
+    } else if (angka &lt; 0) {
+        printf("%d adalah bilangan NEGATIF.
+", angka);
+    } else {
+        printf("Angka yang dimasukkan adalah NOL.
+");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>8. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>if &amp; if-else</strong>
+                  <p>
+                    Gunakan <code>if</code> untuk satu syarat mutlak, dan
+                    <code>if-else</code> ketika membutuhkan jalur cadangan.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong>if-else-if</strong>
+                  <p>
+                    Ideal untuk mengevaluasi rentang nilai atau beberapa
+                    pilihan kondisi yang saling eksklusif dari atas ke bawah.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>Nested if</strong>
+                  <p>
+                    Digunakan saat keputusan kedua hanya relevan diperiksa
+                    setelah syarat pertama terpenuhi.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Kuasai Logika</strong>
+                  <p>
+                    Pahami alur diagram keputusan (<em>flowchart</em>) sebelum
+                    menuliskannya menjadi sintaksis kode.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>9. Uji Pemahaman</h2>
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Pada struktur <code>if-else-if</code>, jika kondisi pertama
+                  dan kondisi kedua sama-sama bernilai benar, blok kode manakah
+                  yang akan dijalankan komputer?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Hanya blok kondisi pertama!</strong>
+                    <p>
+                      Komputer mengecek dari atas ke bawah. Begitu menemukan
+                      kondisi pertama yang bernilai benar, blok tersebut
+                      dieksekusi dan sisa <code>else if</code> di bawahnya
+                      langsung dilewati.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item challenge">
+                <h4>🚀 Tantangan Coding Mini:</h4>
+                <p>
+                  Buatlah potongan logika <code>if-else-if</code> untuk
+                  menentukan tiket masuk wisata: usia di bawah 5 tahun
+                  <strong>Gratis</strong>, usia 5–17 tahun
+                  <strong>Rp15.000</strong>, dan usia 18 tahun ke atas
+                  <strong>Rp30.000</strong>!
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Contoh Solusi:</strong>
+                    <code>if (usia &lt; 5) printf("Gratis"); else if (usia &lt;= 17) printf("Rp15.000"); else printf("Rp30.000");</code>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination">
+            <a href="operator.html" class="btn-nav btn-prev">
+              <span class="nav-arrow">←</span>
+              <div>
+                <span class="nav-sub">Materi Sebelumnya</span>
+                <span class="nav-title">Operator dalam Bahasa C</span>
+              </div>
+            </a>
+            <a href="switch_case.html" class="btn-nav btn-next">
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Percabangan switch-case</span>
+              </div>
+              <span class="nav-arrow">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a href="../../../Tampilan About Us/about_us.html" class="link-footer"
+            >About Us</a
+          >
+          •
+          <a href="../../../Tampilan%20Help%20Web/help.html" class="link-footer"
+            >Pusat Bantuan</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi Procedure dan Function di Bahasa C - Dasar-Dasar Pemrograman | PintarKita</title>
+    <link rel="stylesheet" href="style_materi.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../assets/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../DDP.html">Materi DDP</a>
+        <a href="../../../Tampilan%20Help%20Web/help.html">Help</a>
+        <a href="../../../Tampilan%20Login%20Web/login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator">/</span>
+        <span class="current">Procedure & Function</span>
+      </nav>
+
+      <!-- Header Materi / Hero Banner -->
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman • Pertemuan 8</span>
+        <h1>Modularisasi Kode: <span>Procedure & Function</span></h1>
+        <p class="hero-desc">
+          Pecah program besar menjadi modul-modul kecil yang rapi, dapat digunakan ulang, dan mudah dirawat menggunakan Procedure (void) dan Function (return) dalam Bahasa C.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 20 Menit</span>
+          <span class="meta-item">Tingkat: Menengah</span>
+          <span class="meta-item">Bahasa: C</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h3>Daftar Isi Materi</h3>
+            <ul class="toc-list">
+              <li><a href="#mengapa-fungsi">1. Mengapa Butuh Fungsi?</a></li>
+              <li><a href="#analogi">2. Analogi Lift vs Kasir</a></li>
+              <li><a href="#procedure">3. Mengenal Procedure (void)</a></li>
+              <li><a href="#function">4. Mengenal Function (return)</a></li>
+              <li><a href="#anatomi-perbandingan">5. Anatomi & Perbandingan</a></li>
+              <li><a href="#alur-prototipe">6. Alur & Function Prototype</a></li>
+              <li><a href="#lokal-global">7. Variabel Lokal vs Global</a></li>
+              <li><a href="#studi-kasus">8. Studi Kasus Kasir Kantin</a></li>
+              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+              <li><a href="#latihan">10. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <section id="mengapa-fungsi" class="content-section">
+            <h2>1. Mengapa Kita Butuh Fungsi?</h2>
+            <p>
+              Ketika program semakin besar, menulis seluruh kode di dalam
+              <code>main()</code> akan membuat program sulit dibaca dan rawan
+              pengulangan kode. Dengan memecah program menjadi modul fungsi
+              kecil, kita memperoleh 4 keuntungan utama:
+            </p>
+
+            <div class="comparison-grid">
+              <div class="code-box bad-practice">
+                <span class="code-label">❌ Tanpa Fungsi (Kode Berulang)</span>
+                <pre><code>printf("== SELAMAT DATANG ==
+");
+printf("Halo, selamat belajar
+");
+printf("=====================
+");
+// Jika ingin mengubah judul, harus edit di banyak tempat!</code></pre>
+              </div>
+              <div class="code-box good-practice">
+                <span class="code-label">✅ Dengan Fungsi (Tulis Sekali, Pakai Berkali-kali)</span>
+                <pre><code>void sapa() {
+    printf("== SELAMAT DATANG ==
+");
+    printf("Halo, selamat belajar
+");
+    printf("=====================
+");
+}
+// Cukup panggil sapa(); di mana saja!</code></pre>
+              </div>
+            </div>
+
+            <ul class="feature-list">
+              <li><strong>Tidak Menulis Ulang:</strong> Cukup tulis logika satu kali, lalu panggil kapan pun dibutuhkan.</li>
+              <li><strong>Lebih Mudah Dibaca:</strong> Nama fungsi seperti <code>hitungTotal()</code> langsung menjelaskan tujuannya.</li>
+              <li><strong>Mudah Diperbaiki:</strong> Jika ada perubahan, cukup perbaiki di satu tempat dan semua pemanggil ikut terbarui.</li>
+              <li><strong>Cocok untuk Kerja Tim:</strong> Tugas pemrograman dapat dibagi per fungsi kepada anggota tim berbeda.</li>
+            </ul>
+          </section>
+
+          <section id="analogi" class="content-section">
+            <h2>2. Analogi Sehari-hari: Tombol Lift vs Kasir Toko</h2>
+            <div class="analogi-card">
+              <div class="analogi-icon">🏢</div>
+              <div>
+                <h4>Membedakan Procedure dan Function</h4>
+                <p>
+                  <strong>Procedure (Seperti Tombol Lift):</strong> Kamu menekan
+                  tombol "Naik", lalu lift bergerak naik. Ia hanya melakukan
+                  suatu tindakan tanpa menyerahkan benda atau nilai kembali.<br />
+                  <strong>Function (Seperti Kasir Toko):</strong> Kamu meminta
+                  kasir menghitung belanjaan, lalu kasir mengembalikan hasil
+                  total harga (misal <code>50.000</code>) yang bisa kamu gunakan
+                  untuk membayar.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="procedure" class="content-section">
+            <h2>3. Mengenal Procedure (void)</h2>
+            <p>
+              <strong>Procedure</strong> adalah kumpulan perintah bernama yang
+              menjalankan satu tugas tertentu <strong>tanpa mengembalikan nilai</strong>.
+              Dalam Bahasa C, procedure ditulis menggunakan kata kunci tipe
+              <code>void</code>.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Procedure: Menampilkan Judul Toko</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+void cetakGaris() {
+    printf("===================
+");
+}
+
+void judul() {
+    cetakGaris(); // Fungsi boleh memanggil fungsi lain
+    printf("     TOKO MAJU
+");
+    cetakGaris();
+}
+
+int main() {
+    judul(); // Cara memanggil procedure sebagai satu perintah
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="function" class="content-section">
+            <h2>4. Mengenal Function (return)</h2>
+            <p>
+              <strong>Function</strong> adalah kumpulan perintah bernama yang
+              melakukan perhitungan lalu <strong>mengembalikan satu nilai hasil</strong>
+              menggunakan pernyataan <code>return</code>. Tipe data hasil
+              harus sesuai dengan tipe fungsi (misalnya <code>int</code> atau
+              <code>float</code>).
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Function: Menghitung Luas Persegi Panjang</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int hitungLuas() {
+    int p = 4;
+    int l = 5;
+    return p * l; // Mengirim nilai 20 kembali ke pemanggil
+}
+
+int main() {
+    int hasil = hitungLuas(); // Simpan nilai kembalian ke variabel
+    printf("Luas = %d
+", hasil); // Output: Luas = 20
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="anatomi-perbandingan" class="content-section">
+            <h2>5. Anatomi & Perbandingan Procedure vs Function</h2>
+            <div class="table-wrapper">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Aspek</th>
+                    <th>Procedure</th>
+                    <th>Function</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Tugas Utama</strong></td>
+                    <td>Melakukan aksi (mencetak layar, tampilkan menu, simpan data).</td>
+                    <td>Menghitung lalu memberikan hasil kembali.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Nilai Kembali</strong></td>
+                    <td>Tidak ada nilai kembali.</td>
+                    <td>Ada, tepat satu nilai melalui <code>return</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tipe di Bahasa C</strong></td>
+                    <td><code>void</code></td>
+                    <td><code>int</code>, <code>float</code>, <code>double</code>, <code>char</code>, dll.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Cara Memanggil</strong></td>
+                    <td>Sebagai perintah berdiri sendiri: <code>sapa();</code></td>
+                    <td>Hasilnya ditampung/dipakai: <code>x = hitungLuas();</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="alur-prototipe" class="content-section">
+            <h2>6. Alur Eksekusi & Function Prototype</h2>
+            <p>
+              Compiler Bahasa C membaca kode dari atas ke bawah. Jika definisi
+              fungsi ditulis di bawah <code>main()</code>, kita wajib
+              menuliskan <strong>Function Prototype</strong> di atas
+              <code>main()</code> agar compiler mengenali nama dan tipenya.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Menggunakan Function Prototype di Atas main()</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int hitungLuas(); // [1] Prototype fungsi dideklarasikan di atas
+
+int main() {
+    // [2] Pemanggilan fungsi di dalam main()
+    printf("Luas: %d
+", hitungLuas());
+    return 0;
+}
+
+// [3] Definisi lengkap fungsi diletakkan di bawah main()
+int hitungLuas() {
+    return 4 * 5;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="lokal-global" class="content-section">
+            <h2>7. Variabel Lokal vs Variabel Global</h2>
+            <div class="analogi-card">
+              <div class="analogi-icon">🏠</div>
+              <div>
+                <h4>Analogi Rumah: Kamar Pribadi vs Ruang Tamu</h4>
+                <p>
+                  <strong>Variabel Lokal:</strong> Dideklarasikan di dalam suatu
+                  fungsi (ibarat kamar pribadi yang hanya bisa diakses oleh
+                  penghuni fungsi tersebut).<br />
+                  <strong>Variabel Global:</strong> Dideklarasikan di luar semua
+                  fungsi (ibarat ruang tamu yang bisa diakses oleh semua fungsi).
+                  <em>Praktik terbaik: utamakan variabel lokal agar fungsi tidak
+                  saling mengganggu secara tidak sengaja.</em>
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="studi-kasus" class="content-section">
+            <h2>8. Studi Kasus: Program Kasir Kantin</h2>
+            <p>
+              Berikut implementasi gabungan <strong>Procedure</strong> dan
+              <strong>Function</strong> dalam satu aplikasi kasir sederhana:
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">Kasir Kantin dengan tampilkanMenu(), hitungTotal(), &amp; tampilkanStruk()</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+void tampilkanMenu() {
+    printf("=== MENU KANTIN ===
+");
+    printf("1. Nasi Goreng - Rp15000
+");
+    printf("2. Mie Ayam    - Rp12000
+");
+}
+
+int hitungTotal(int harga, int jumlah) {
+    return harga * jumlah;
+}
+
+void tampilkanStruk(int total) {
+    printf("
+--- STRUK PEMBAYARAN ---
+");
+    printf("Total Bayar : Rp%d
+", total);
+    printf("Terima kasih!
+");
+}
+
+int main() {
+    int pilihan, jumlah, harga = 0;
+    tampilkanMenu();
+
+    printf("Pilih menu (1/2): ");
+    scanf("%d", &amp;pilihan);
+    printf("Jumlah porsi    : ");
+    scanf("%d", &amp;jumlah);
+
+    if (pilihan == 1) harga = 15000;
+    else if (pilihan == 2) harga = 12000;
+
+    int total = hitungTotal(harga, jumlah);
+    tampilkanStruk(total);
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>9. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>Procedure (void)</strong>
+                  <p>
+                    Menjalankan aksi atau tugas tertentu tanpa mengembalikan
+                    nilai hasil ke pemanggil.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong>Function (return)</strong>
+                  <p>
+                    Menghitung dan mengirimkan satu nilai hasil kembali sesuai
+                    tipe data deklarasi fungsinya.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>Prototype Fungsi</strong>
+                  <p>
+                    Wajib ditulis di atas <code>main()</code> apabila isi
+                    lengkap fungsi diletakkan di bawah <code>main()</code>.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Prioritaskan Variabel Lokal</strong>
+                  <p>
+                    Menjaga data tetap aman terisolasi di dalam masing-masing
+                    fungsi dan mencegah bug efek samping.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>10. Uji Pemahaman</h2>
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Jika kamu diminta membuat modul untuk mencetak garis pemisah
+                  tabel ke layar tanpa mengembalikan nilai apa pun, manakah yang
+                  lebih tepat digunakan: <strong>Procedure</strong> atau
+                  <strong>Function</strong>?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Procedure (bertipe void)</strong>
+                    <p>
+                      Karena tugasnya hanya melakukan aksi menampilkan output ke
+                      layar dan tidak ada nilai hasil yang perlu dikembalikan
+                      ke pemanggil.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 2:</h4>
+                <p>
+                  Apa yang terjadi pada baris kode di dalam sebuah
+                  <code>Function</code> setelah perintah <code>return hasil;</code>
+                  dieksekusi?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Fungsi langsung berhenti dan kembali ke pemanggil.</strong>
+                    <p>
+                      Baris kode apa pun yang ditulis di bawah perintah
+                      <code>return</code> dalam blok yang sama tidak akan
+                      pernah dijalankan.
+                    </p>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination">
+            <a href="array.html" class="btn-nav btn-prev">
+              <span class="nav-arrow">←</span>
+              <div>
+                <span class="nav-sub">Materi Sebelumnya</span>
+                <span class="nav-title">Array (Larik)</span>
+              </div>
+            </a>
+            <a href="parameter_argumen.html" class="btn-nav btn-next">
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Parameter & Argumen C</span>
+              </div>
+              <span class="nav-arrow">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a href="../../../Tampilan About Us/about_us.html" class="link-footer"
+            >About Us</a
+          >
+          •
+          <a href="../../../Tampilan%20Help%20Web/help.html" class="link-footer"
+            >Pusat Bantuan</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

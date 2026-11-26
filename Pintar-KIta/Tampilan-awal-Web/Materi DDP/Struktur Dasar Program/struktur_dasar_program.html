@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Materi Struktur Dasar Pemrograman - Dasar-Dasar Pemrograman | PintarKita
+    </title>
+    <link rel="stylesheet" href="style_struktur_dasar_program.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../assets/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav>
+        <a href="../../index.html">Home</a>
+        <a href="../DDP.html">Materi DDP</a>
+        <a href="../../../Tampilan Help Web/help.html">Help</a>
+        <a href="../../../Tampilan Login Web/login.html">Login</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator">/</span>
+        <span class="current">Struktur Dasar Pemrograman</span>
+      </nav>
+
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman</span>
+        <h1>Memahami <span>Struktur Dasar Pemrograman</span></h1>
+        <p class="hero-desc">
+          Pelajari komponen dasar dalam membangun program menggunakan bahasa C,
+          mulai dari struktur kode, variabel, tipe data, input-output, operator,
+          hingga membuat program sederhana.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 20 Menit</span>
+          <span class="meta-item">Tingkat: Dasar</span>
+          <span class="meta-item">Bahasa: C / Algoritma</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h3>Daftar Isi Materi</h3>
+            <ul class="toc-list">
+              <li><a href="#pengertian">1. Apa Itu Pemrograman?</a></li>
+              <li><a href="#mengapa-program">2. Struktur Program</a></li>
+              <li><a href="#karakteristik">3. Anatomi Program C</a></li>
+              <li><a href="#deklarasi">4. Variabel & Tipe Data</a></li>
+              <li><a href="#akses-elemen">5. Input & Output</a></li>
+              <li><a href="#array-looping">6. Operator</a></li>
+              <li><a href="#array-2d">7. Komentar & Aturan Penulisan</a></li>
+              <li><a href="#contoh-kasus">8. Contoh Program Sederhana</a></li>
+              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+              <li><a href="#latihan">10. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <!-- 1. Pengertian Pemrograman -->
+          <section id="pengertian" class="content-section">
+            <h2>1. Apa Itu Pemrograman?</h2>
+            <p>
+              <strong>Pemrograman</strong> adalah proses menulis instruksi
+              menggunakan bahasa pemrograman agar komputer dapat melakukan tugas
+              tertentu sesuai dengan perintah yang diberikan. Instruksi tersebut
+              disusun secara logis dan sistematis sehingga dapat dipahami serta
+              dijalankan oleh komputer.
+            </p>
+
+            <div class="analogi-card">
+              <div class="analogi-icon">💡</div>
+              <div>
+                <h4>Analogi Dunia Nyata: Resep Memasak</h4>
+                <p>
+                  Bayangkan kamu ingin membuat nasi goreng. Kamu membutuhkan
+                  bahan-bahan, alat, dan langkah-langkah yang harus dilakukan
+                  secara berurutan. Jika langkahnya salah, hasilnya mungkin
+                  tidak sesuai harapan. Dalam pemrograman, instruksi yang
+                  diberikan kepada komputer juga harus disusun dengan benar.
+                  Program dapat diibaratkan sebagai resep, sedangkan komputer
+                  bertindak sebagai orang yang menjalankan resep tersebut.
+                </p>
+              </div>
+            </div>
+
+            <p>
+              Dalam materi ini, kita akan menggunakan bahasa pemrograman
+              <strong>C</strong> untuk mempelajari bagaimana sebuah program
+              dibentuk dari komponen-komponen dasar.
+            </p>
+          </section>
+
+          <section id="mengapa-program" class="content-section">
+            <h2>2. Struktur Dasar Program</h2>
+            <p>
+              Setiap program memiliki struktur tertentu agar instruksi dapat
+              dibaca, dipahami, dan dijalankan oleh compiler. Dalam bahasa C,
+              terdapat beberapa bagian penting yang umumnya digunakan dalam
+              sebuah program.
+            </p>
+
+            <!-- Perbandingan Kode -->
+            <div class="comparison-grid">
+              <div class="code-box bad-practice">
+                <span class="code-label">❌ Kode Tidak Terstruktur</span>
+                <pre><code>printf("Halo");
+int angka = 10;
+return 0;
+
+// Tidak memiliki struktur
+// program yang jelas</code></pre>
+              </div>
+
+              <div class="code-box good-practice">
+                <span class="code-label"> ✅ Kode Terstruktur </span>
+                <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int angka = 10;
+
+    printf("%d", angka);
+
+    return 0;
+}</code></pre>
+              </div>
+            </div>
+
+            <p>
+              Struktur yang baik membuat program lebih mudah dipahami,
+              diperbaiki, dan dikembangkan. Setiap bagian kode memiliki fungsi
+              masing-masing, seperti memanggil library, menentukan fungsi utama,
+              menyimpan data, dan menjalankan instruksi.
+            </p>
+          </section>
+
+          <section id="karakteristik" class="content-section">
+            <h2>3. Anatomi Program Bahasa C</h2>
+            <p>
+              Berikut adalah bagian-bagian utama dari struktur program bahasa C
+              yang perlu dipahami:
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <strong>Header / Library:</strong> Menggunakan direktif
+                <code>#include</code> untuk memasukkan library yang menyediakan
+                fungsi tertentu, seperti <code>stdio.h</code>
+                untuk input dan output.
+              </li>
+              <li>
+                <strong>Fungsi Main:</strong> Fungsi
+                <code>main()</code> merupakan titik awal eksekusi program C.
+                Program mulai dijalankan dari fungsi ini.
+              </li>
+              <li>
+                <strong>Statement:</strong> Instruksi yang akan dijalankan oleh
+                komputer. Dalam bahasa C, sebagian besar statement diakhiri
+                dengan tanda titik koma <code>;</code>.
+              </li>
+              <li>
+                <strong>Kurung Kurawal:</strong> Simbol
+                <code>{ }</code> digunakan untuk menandai awal dan akhir blok
+                kode, misalnya blok fungsi.
+              </li>
+              <li>
+                <strong>Return:</strong> Perintah <code>return 0;</code> umumnya
+                digunakan untuk menandakan bahwa program telah selesai
+                dijalankan dengan sukses.
+              </li>
+            </ul>
+
+            <div class="visual-diagram">
+              <h4>Visualisasi Struktur Program C:</h4>
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Bagian</th>
+                      <td>Contoh</td>
+                      <td>Fungsi</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Header</th>
+                      <td class="cell-val">#include &lt;stdio.h&gt;</td>
+                      <td class="cell-val">Memanggil library</td>
+                    </tr>
+                    <tr>
+                      <th>Fungsi Utama</th>
+                      <td class="cell-val">int main()</td>
+                      <td class="cell-val">Titik awal program</td>
+                    </tr>
+                    <tr>
+                      <th>Blok Program</th>
+                      <td class="cell-val">{ }</td>
+                      <td class="cell-val">Pembatas instruksi</td>
+                    </tr>
+                    <tr>
+                      <th>Statement</th>
+                      <td class="cell-val">printf();</td>
+                      <td class="cell-val">Menjalankan perintah</td>
+                    </tr>
+                    <tr>
+                      <th>Return</th>
+                      <td class="cell-val">return 0;</td>
+                      <td class="cell-val">Mengakhiri program</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <p class="diagram-caption">
+                * Setiap komponen memiliki fungsi tersendiri dalam membentuk
+                program yang dapat dijalankan.
+              </p>
+            </div>
+          </section>
+
+          <section id="deklarasi" class="content-section">
+            <h2>4. Variabel & Tipe Data</h2>
+            <p>
+              <strong>Variabel</strong> adalah tempat untuk menyimpan data di
+              dalam memori komputer yang memiliki nama tertentu. Setiap variabel
+              memiliki tipe data yang menentukan jenis nilai yang dapat
+              disimpan.
+            </p>
+
+            <h3>Sintaks Umum Deklarasi Variabel:</h3>
+            <div class="code-box">
+              <pre><code>tipe_data nama_variabel;</code></pre>
+            </div>
+
+            <h3>Jenis Tipe Data Dasar dalam Bahasa C:</h3>
+            <div class="visual-diagram">
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Tipe Data</th>
+                      <td>Fungsi</td>
+                      <td>Contoh</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>int</th>
+                      <td class="cell-val">Menyimpan bilangan bulat</td>
+                      <td class="cell-val">10, 25, -5</td>
+                    </tr>
+                    <tr>
+                      <th>float</th>
+                      <td class="cell-val">Menyimpan bilangan desimal</td>
+                      <td class="cell-val">3.14, 2.5</td>
+                    </tr>
+                    <tr>
+                      <th>double</th>
+                      <td class="cell-val">
+                        Menyimpan bilangan desimal dengan presisi lebih tinggi
+                      </td>
+                      <td class="cell-val">3.141592</td>
+                    </tr>
+                    <tr>
+                      <th>char</th>
+                      <td class="cell-val">Menyimpan satu karakter</td>
+                      <td class="cell-val">'A', 'b', '7'</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Contoh Deklarasi dan Inisialisasi:</h3>
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    // Deklarasi variabel
+    int umur;
+    float tinggi;
+    char grade;
+
+    // Inisialisasi variabel
+    umur = 20;
+    tinggi = 170.5;
+    grade = 'A';
+
+    // Deklarasi sekaligus inisialisasi
+    int nilai = 90;
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <p>
+              <strong>Deklarasi</strong> berarti menentukan tipe data dan nama
+              variabel. Sementara itu, <strong>inisialisasi</strong> berarti
+              memberikan nilai awal pada variabel tersebut.
+            </p>
+          </section>
+
+          <section id="akses-elemen" class="content-section">
+            <h2>5. Input & Output</h2>
+            <p>
+              Dalam program, kita sering membutuhkan interaksi dengan pengguna.
+              Bahasa C menyediakan fungsi
+              <code>printf()</code> untuk menampilkan informasi dan
+              <code>scanf()</code> untuk menerima input dari pengguna.
+            </p>
+
+            <h3>A. Output Menggunakan printf()</h3>
+            <p>
+              Fungsi <strong>printf()</strong> digunakan untuk menampilkan teks,
+              nilai variabel, maupun hasil perhitungan ke layar.
+            </p>
+
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int umur = 20;
+
+    printf("Halo, Dunia!\n");
+    printf("Umur saya adalah %d tahun\n", umur);
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <h3>B. Input Menggunakan scanf()</h3>
+            <p>
+              Fungsi <strong>scanf()</strong> digunakan untuk menerima masukan
+              dari pengguna dan menyimpannya ke dalam variabel.
+            </p>
+
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int umur;
+
+    printf("Masukkan umur Anda: ");
+    scanf("%d", &amp;umur);
+
+    printf("Umur Anda adalah %d tahun\n", umur);
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="alert-box warning">
+              <div class="alert-icon">⚠️</div>
+              <div>
+                <strong>Perhatikan Penggunaan & pada scanf!</strong>
+                <p>
+                  Pada fungsi scanf, simbol <code>&amp;</code> digunakan sebelum
+                  nama variabel untuk memberikan alamat memori variabel
+                  tersebut, sehingga input dapat disimpan ke tempat yang benar.
+                </p>
+                <p>
+                  Contoh:
+                  <code>scanf("%d", &amp;umur);</code>
+                </p>
+              </div>
+            </div>
+
+            <h3>Format Specifier:</h3>
+            <div class="visual-diagram">
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Specifier</th>
+                      <td>Tipe Data</td>
+                      <td>Contoh</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>%d</th>
+                      <td class="cell-val">int</td>
+                      <td class="cell-val">10</td>
+                    </tr>
+                    <tr>
+                      <th>%f</th>
+                      <td class="cell-val">float</td>
+                      <td class="cell-val">3.14</td>
+                    </tr>
+                    <tr>
+                      <th>%lf</th>
+                      <td class="cell-val">double (scanf)</td>
+                      <td class="cell-val">3.141592</td>
+                    </tr>
+                    <tr>
+                      <th>%c</th>
+                      <td class="cell-val">char</td>
+                      <td class="cell-val">A</td>
+                    </tr>
+                    <tr>
+                      <th>%s</th>
+                      <td class="cell-val">String</td>
+                      <td class="cell-val">Halo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <section id="array-looping" class="content-section">
+            <h2>6. Operator dalam Pemrograman</h2>
+            <p>
+              <strong>Operator</strong> adalah simbol yang digunakan untuk
+              melakukan operasi terhadap satu atau lebih nilai maupun variabel.
+              Operator digunakan dalam perhitungan, perbandingan, dan
+              pengambilan keputusan.
+            </p>
+
+            <h3>A. Operator Aritmatika</h3>
+            <div class="visual-diagram">
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Operator</th>
+                      <td>Fungsi</td>
+                      <td>Contoh</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>+</th>
+                      <td class="cell-val">Penjumlahan</td>
+                      <td class="cell-val">5 + 3 = 8</td>
+                    </tr>
+                    <tr>
+                      <th>-</th>
+                      <td class="cell-val">Pengurangan</td>
+                      <td class="cell-val">5 - 3 = 2</td>
+                    </tr>
+                    <tr>
+                      <th>*</th>
+                      <td class="cell-val">Perkalian</td>
+                      <td class="cell-val">5 * 3 = 15</td>
+                    </tr>
+                    <tr>
+                      <th>/</th>
+                      <td class="cell-val">Pembagian</td>
+                      <td class="cell-val">6 / 3 = 2</td>
+                    </tr>
+                    <tr>
+                      <th>%</th>
+                      <td class="cell-val">Modulus (sisa bagi)</td>
+                      <td class="cell-val">5 % 2 = 1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>B. Operator Relasional</h3>
+            <div class="visual-diagram">
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Operator</th>
+                      <td>Makna</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>==</th>
+                      <td class="cell-val">Sama dengan</td>
+                    </tr>
+                    <tr>
+                      <th>!=</th>
+                      <td class="cell-val">Tidak sama dengan</td>
+                    </tr>
+                    <tr>
+                      <th>&gt;</th>
+                      <td class="cell-val">Lebih besar</td>
+                    </tr>
+                    <tr>
+                      <th>&lt;</th>
+                      <td class="cell-val">Lebih kecil</td>
+                    </tr>
+                    <tr>
+                      <th>&gt;=</th>
+                      <td class="cell-val">Lebih besar atau sama</td>
+                    </tr>
+                    <tr>
+                      <th>&lt;=</th>
+                      <td class="cell-val">Lebih kecil atau sama</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>C. Operator Logika</h3>
+            <div class="visual-diagram">
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Operator</th>
+                      <td>Makna</td>
+                      <td>Contoh</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>&amp;&amp;</th>
+                      <td class="cell-val">AND (dan)</td>
+                      <td class="cell-val">a &gt; 0 &amp;&amp; b &gt; 0</td>
+                    </tr>
+                    <tr>
+                      <th>||</th>
+                      <td class="cell-val">OR (atau)</td>
+                      <td class="cell-val">a &gt; 0 || b &gt; 0</td>
+                    </tr>
+                    <tr>
+                      <th>!</th>
+                      <td class="cell-val">NOT (negasi)</td>
+                      <td class="cell-val">!(a &gt; 0)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h3>Contoh Penggunaan Operator:</h3>
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10;
+    int b = 3;
+
+    printf("Penjumlahan: %d\n", a + b);
+    printf("Pengurangan: %d\n", a - b);
+    printf("Perkalian: %d\n", a * b);
+    printf("Pembagian: %d\n", a / b);
+    printf("Sisa bagi: %d\n", a % b);
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="array-2d" class="content-section">
+            <h2>7. Komentar & Aturan Penulisan</h2>
+            <p>
+              Komentar digunakan untuk memberikan penjelasan pada kode program.
+              Komentar tidak akan dieksekusi oleh compiler, sehingga dapat
+              digunakan untuk membantu programmer memahami tujuan suatu
+              instruksi.
+            </p>
+
+            <h3>A. Komentar Satu Baris</h3>
+            <div class="code-box">
+              <pre><code>// Ini adalah komentar satu baris
+int angka = 10;</code></pre>
+            </div>
+
+            <h3>B. Komentar Multi-Baris</h3>
+            <div class="code-box">
+              <pre><code>/*
+   Ini adalah komentar
+   yang terdiri dari
+   beberapa baris.
+*/
+int nilai = 90;</code></pre>
+            </div>
+
+            <h3>Aturan Dasar Penulisan Bahasa C:</h3>
+            <ul class="feature-list">
+              <li>
+                <strong>Case Sensitive:</strong> Huruf besar dan kecil dianggap
+                berbeda. Contohnya <code>nilai</code> dan
+                <code>Nilai</code> merupakan dua nama variabel berbeda.
+              </li>
+              <li>
+                <strong>Semicolon:</strong> Sebagian besar statement diakhiri
+                dengan tanda titik koma <code>;</code>.
+              </li>
+              <li>
+                <strong>Kurung Kurawal:</strong> Digunakan untuk membatasi blok
+                kode fungsi, percabangan, maupun perulangan.
+              </li>
+              <li>
+                <strong>Nama Variabel:</strong> Tidak boleh diawali angka, tidak
+                boleh mengandung spasi, dan tidak boleh menggunakan kata kunci
+                bahasa C.
+              </li>
+              <li>
+                <strong>Penulisan yang Rapi:</strong> Gunakan indentasi agar
+                kode lebih mudah dibaca dan dipahami.
+              </li>
+            </ul>
+
+            <div class="code-box">
+              <span class="code-label">Contoh Penulisan yang Baik</span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int nilai = 85;
+
+    if (nilai &gt;= 75) {
+        printf("Lulus\n");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="contoh-kasus" class="content-section">
+            <h2>8. Contoh Program Sederhana</h2>
+            <p>
+              Setelah memahami komponen dasar program C, kita dapat
+              menggabungkan variabel, tipe data, input, output, dan operator
+              untuk membuat program sederhana.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label">
+                Studi Kasus: Menghitung Luas Persegi Panjang
+              </span>
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    // Deklarasi variabel
+    float panjang, lebar, luas;
+
+    // Input data
+    printf("=== Menghitung Luas Persegi Panjang ===\n");
+
+    printf("Masukkan panjang: ");
+    scanf("%f", &amp;panjang);
+
+    printf("Masukkan lebar: ");
+    scanf("%f", &amp;lebar);
+
+    // Proses perhitungan
+    luas = panjang * lebar;
+
+    // Output hasil
+    printf("\nLuas persegi panjang: %.2f\n", luas);
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <h3>Contoh Hasil Program:</h3>
+            <div class="code-box">
+              <pre><code>=== Menghitung Luas Persegi Panjang ===
+Masukkan panjang: 10
+Masukkan lebar: 5
+
+Luas persegi panjang: 50.00</code></pre>
+            </div>
+
+            <p>
+              Program tersebut memiliki tiga tahap utama, yaitu menerima input
+              panjang dan lebar, melakukan perhitungan luas, lalu menampilkan
+              hasil kepada pengguna.
+            </p>
+
+            <div class="analogi-card">
+              <div class="analogi-icon">🧠</div>
+              <div>
+                <h4>Alur Program</h4>
+                <p>
+                  <strong>Input:</strong> Pengguna memasukkan panjang dan lebar.
+                  <br />
+                  <strong>Proses:</strong> Program menghitung panjang × lebar.
+                  <br />
+                  <strong>Output:</strong> Program menampilkan hasil luas.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>9. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>Struktur Program</strong>
+                  <p>
+                    Program C memiliki struktur yang terdiri dari header, fungsi
+                    main, statement, dan return.
+                  </p>
+                </div>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong>Variabel & Tipe Data</strong>
+                  <p>
+                    Digunakan untuk menyimpan data dengan tipe tertentu, seperti
+                    int, float, double, dan char.
+                  </p>
+                </div>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>Input & Output</strong>
+                  <p>
+                    printf digunakan untuk menampilkan data, sedangkan scanf
+                    digunakan untuk menerima input pengguna.
+                  </p>
+                </div>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Operator</strong>
+                  <p>
+                    Digunakan untuk melakukan perhitungan, perbandingan, dan
+                    operasi logika.
+                  </p>
+                </div>
+              </div>
+
+              <div class="summary-item">
+                <span class="summary-num">5</span>
+                <div>
+                  <strong>Komentar & Aturan Penulisan</strong>
+                  <p>
+                    Membantu menjelaskan kode dan menjaga program tetap rapi,
+                    terstruktur, serta mudah dipahami.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>10. Uji Pemahaman & Latihan Mandiri</h2>
+            <p>
+              Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
+              logika berikut:
+            </p>
+
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Apa fungsi dari <code>#include &lt;stdio.h&gt;</code>
+                  dalam program bahasa C?
+                </p>
+
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban:</strong>
+                    <p>
+                      Digunakan untuk memasukkan standard input-output library
+                      yang menyediakan fungsi seperti printf() dan scanf().
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 2:</h4>
+                <p>Apa perbedaan antara tipe data int dan float?</p>
+
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban:</strong>
+                    <p>
+                      int digunakan untuk menyimpan bilangan bulat, sedangkan
+                      float digunakan untuk menyimpan bilangan yang memiliki
+                      nilai desimal.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 3:</h4>
+                <p>
+                  Apa fungsi dari <code>printf()</code> dan
+                  <code>scanf()</code>?
+                </p>
+
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban:</strong>
+                    <p>
+                      printf() digunakan untuk menampilkan output ke layar,
+                      sedangkan scanf() digunakan untuk menerima input dari
+                      pengguna.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item challenge">
+                <h4>🚀 Tantangan Coding Mini:</h4>
+                <p>
+                  Buatlah program C yang meminta pengguna memasukkan nama, umur,
+                  dan nilai ujian. Kemudian tampilkan seluruh data tersebut ke
+                  layar.
+                </p>
+
+                <details>
+                  <summary>Lihat Petunjuk / Clue Solusi</summary>
+                  <div class="answer-content">
+                    <p>
+                      Gunakan variabel char untuk nama, int untuk umur, dan
+                      float untuk nilai. Gunakan scanf() untuk menerima input
+                      dan printf() untuk menampilkan hasil.
+                    </p>
+                    <code>
+                      int umur;
+                      <br />
+                      float nilai;
+                      <br />
+                      char nama[50];
+                      <br />
+                      <br />
+                      scanf("%49s", nama);
+                      <br />
+                      scanf("%d", &amp;umur);
+                      <br />
+                      scanf("%f", &amp;nilai);
+                    </code>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item challenge">
+                <h4>🚀 Tantangan Coding Mini 2:</h4>
+                <p>
+                  Buatlah program untuk menghitung total harga dari dua barang
+                  yang dibeli pengguna. Program meminta input harga barang
+                  pertama dan kedua, lalu menampilkan total harga pembelian.
+                </p>
+
+                <details>
+                  <summary>Lihat Petunjuk / Clue Solusi</summary>
+                  <div class="answer-content">
+                    <p>
+                      Gunakan dua variabel float untuk menyimpan harga barang
+                      dan satu variabel float untuk menyimpan total. Gunakan
+                      operator penjumlahan.
+                    </p>
+                    <code>
+                      total = harga1 + harga2;
+                      <br />
+                      printf("Total harga: %.2f", total);
+                    </code>
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination">
+            <a href="../DDP.html" class="btn-nav btn-prev">
+              <span class="nav-arrow">←</span>
+              <div>
+                <span class="nav-sub">Kembali ke Daftar</span>
+                <span class="nav-title">Menu Materi DDP</span>
+              </div>
+            </a>
+
+            <a
+              href="../Procedure%20dan%20Function/procedure.html"
+              class="btn-nav btn-next"
+            >
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Procedure & Function</span>
+              </div>
+              <span class="nav-arrow">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a
+            href="../../../Tampilan About Us/about_us.html"
+            class="link-footer"
+          >
+            About Us
+          </a>
+          •
+          <a
+            href="../../../Tampilan%20Help%20Web/help.html"
+            class="link-footer"
+          >
+            Pusat Bantuan
+          </a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,10 +1,10 @@
 :root {
-  --bg-dark: #111827; /* aku ubah yah warna nya ke gini biar serasi dengan logo */
+  --bg-dark: #f8fafc;
   --card-bg: #0b1220;
-  --text-main: #f1f5f9;
+  --text-main: #000000;
   --text-sub: #94a3b8;
   --accent-purple: #e8e5f1;
-  --accent-cyan: #38bdf8; /* biru logo */
+  --accent-cyan: #38bdf8;
   --border-color: rgba(148, 163, 184, 0.15);
   --gradient-text: linear-gradient(135deg, #38bdf8, #e8e5f1);
   --gradient-btn: linear-gradient(135deg, #38bdf8, #0ea5e9);
@@ -14,7 +14,6 @@ html {
   scroll-behavior: smooth;
 }
 
-/* buat reset, bintang ini buat select semua elemen ntar mastiin elemennya mulai dari titik nol */
 * {
   margin: 0;
   padding: 0;
@@ -22,11 +21,10 @@ html {
 }
 
 body {
-  font-family:
-    system-ui,
-    -apple-system,
-    sans-serif;
-  background: var(--bg-dark);
+  font-family: system-ui, -apple-system, sans-serif;
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--text-main);
   line-height: 1.6;
 }
@@ -36,12 +34,7 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 1.5rem 3rem;
-  background-color: rgba(
-    11,
-    18,
-    32,
-    0.92
-  ); /* ini gw juga ubah header nya biar nyambung */
+  background-color: rgba(11, 18, 32, 0.92);
   border-bottom: 1px solid var(--border-color);
   backdrop-filter: blur(8px);
 }
@@ -56,7 +49,7 @@ header {
 }
 
 .logo-icon {
-  width: 600p;
+  width: auto;
   height: 75px;
   object-fit: contain;
 }
@@ -75,19 +68,45 @@ nav a {
 
 nav a:hover,
 nav a.active {
-  color: var(--text-main);
+  color: #ffffff;
 }
 
 main {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .hero {
+  position: relative;
+  overflow: hidden;
   text-align: center;
-  padding: 3rem 1rem;
-  margin-bottom: 4rem;
+  padding: 6.5rem 1.5rem;
+  margin-bottom: 3rem;
+  color: #ffffff;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      to bottom,
+      rgba(11, 18, 32, 0.9) 0%,
+      rgba(11, 18, 32, 0.55) 50%,
+      rgba(11, 18, 32, 0.85) 100%
+    ),
+    url('../assets/bg-uksw.jpg');
+  background-size: cover;
+  background-position: center;
+  filter: blur(2.5px);
+  transform: scale(1.03);
+  z-index: 0;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .badge {
@@ -107,6 +126,7 @@ main {
   font-weight: 800;
   line-height: 1.2;
   margin-bottom: 1rem;
+  color: #ffffff;
 }
 
 .hero h1 span {
@@ -115,7 +135,7 @@ main {
 }
 
 .hero p {
-  color: var(--text-sub);
+  color: #f1f5f9;
   font-size: 1.1rem;
   max-width: 600px;
   margin: 0 auto 2rem auto;
@@ -124,23 +144,12 @@ main {
 .btn-primary {
   background: var(--gradient-btn);
   color: #02010cb3;
-
   padding: 0.8rem 2rem;
   border-radius: 30px;
-
   text-decoration: none;
   font-weight: 600;
-
   box-shadow: 0 4px 15px rgba(30, 27, 75, 0.2);
-
-  transition:
-    transform 0.3s,
-    box-shadow 0.3s;
-}
-
-.btn-primary:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 7px 20px rgba(30, 27, 75, 0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .btn-primary:hover {
@@ -148,11 +157,29 @@ main {
   box-shadow: 0 8px 24px rgba(56, 189, 248, 0.35);
 }
 
-/* 6. Cards Grid (<article>) */
+.materi-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem 5rem 1.5rem;
+}
+
 .materi-section h2 {
-  font-size: 1.5rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #0b1220;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 1.5rem;
-  color: var(--text-main);
+}
+
+.materi-section h2::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 28px;
+  background: var(--gradient-btn);
+  border-radius: 4px;
 }
 
 .card-grid {
@@ -162,18 +189,19 @@ main {
 }
 
 .card {
-  background-color: var(--card-bg);
-  border: 1px solid var(--border-color);
+  background-color: #63639c;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-top: 4px solid var(--accent-cyan);
   padding: 2rem;
   border-radius: 16px;
-  transition:
-    transform 0.3s,
-    border-color 0.3s;
+  box-shadow: 0 12px 28px -8px rgba(11, 18, 32, 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  border-color: rgba(220, 212, 212, 0.4);
+  transform: translateY(-6px);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 20px 35px -10px rgba(56, 189, 248, 0.3);
 }
 
 .card-tag {
@@ -187,6 +215,7 @@ main {
 .card h3 {
   font-size: 1.25rem;
   margin-bottom: 0.6rem;
+  color: #ffffff;
 }
 
 .card p {
@@ -196,21 +225,28 @@ main {
 }
 
 .link-materi {
-  color: var(--accent-purple);
-  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
   font-weight: 600;
-  transition: opacity 0.2s;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  background: rgba(56, 189, 248, 0.1);
+  border-radius: 8px;
+  transition: background 0.2s, transform 0.2s;
 }
 
 .link-materi:hover {
-  opacity: 0.8;
+  background: rgba(56, 189, 248, 0.2);
+  transform: translateX(4px);
 }
 
-/* 7. Footer */
 footer {
+  background-color: #354055;
+  color: #94a3b8;
   text-align: center;
-  padding: 10rem;
-  border-top: 1px solid var(--border-color);
-  color: var(--text-sub);
-  font-size: 0.85rem;
+  padding: 2.5rem 1.5rem;
+  border-top: 3px solid var(--accent-cyan);
+  font-size: 0.9rem;
 }

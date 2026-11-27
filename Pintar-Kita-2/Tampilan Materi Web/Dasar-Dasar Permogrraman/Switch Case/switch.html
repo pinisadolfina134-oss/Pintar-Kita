@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi Switch-Case - Dasar-Dasar Pemrograman | PintarKita</title>
+    <link rel="stylesheet" href="style_switch.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../Asset/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav aria-label="Navigasi utama">
+        <a href="../../../Tampilan Awal Web/Web Selamat Datang/">Home</a>
+        <a href="../../../Tampilan Help Web/help.html">Help</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator" aria-hidden="true">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator" aria-hidden="true">/</span>
+        <span class="current">Switch-Case</span>
+      </nav>
+
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman</span>
+        <h1>Memahami Konsep <span>Switch-Case</span></h1>
+        <p class="hero-desc">
+          Pelajari struktur percabangan <code>switch-case</code> di Bahasa C
+          untuk menangani banyak pilihan nilai tetap secara rapi, termasuk peran
+          <code>break</code>, <code>default</code>, tipe data yang didukung,
+          serta perilaku <em>fall-through</em>.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 15 Menit</span>
+          <span class="meta-item">Tingkat: Pemula</span>
+          <span class="meta-item">Bahasa: C / Algoritma</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h2>Daftar Isi Materi</h2>
+            <ul class="toc-list">
+              <li>
+                <a href="#pengertian">1. Apa Itu Switch-Case?</a>
+              </li>
+              <li>
+                <a href="#mengapa-switch">2. Mengapa Memakai Switch-Case?</a>
+              </li>
+              <li>
+                <a href="#komponen-utama">3. Komponen Utama Switch-Case</a>
+              </li>
+              <li>
+                <a href="#sintaks-dasar">4. Sintaks &amp; Contoh Dasar</a>
+              </li>
+              <li>
+                <a href="#peran-break-default">5. Peran break &amp; default</a>
+              </li>
+              <li>
+                <a href="#fall-through">6. Multiple Case &amp; Fall-Through</a>
+              </li>
+              <li>
+                <a href="#aturan-batasan"
+                  >7. Aturan &amp; Batasan Switch-Case</a
+                >
+              </li>
+              <li><a href="#contoh-kasus">8. Contoh Studi Kasus</a></li>
+              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+              <li><a href="#latihan">10. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <!-- 1. Pengertian Switch-Case -->
+          <section id="pengertian" class="content-section">
+            <h2>1. Apa Itu Switch-Case?</h2>
+            <p>
+              <strong>Switch-Case</strong> adalah struktur percabangan dalam
+              Bahasa C yang membandingkan nilai dari satu ekspresi atau variabel
+              terhadap beberapa nilai konstanta (<code>case</code>). Jika nilai
+              variabel cocok dengan salah satu <code>case</code>, maka blok
+              perintah pada <code>case</code> tersebut akan langsung dijalankan.
+            </p>
+
+            <div class="analogi-card">
+              <div class="analogi-icon" aria-hidden="true">i</div>
+              <div>
+                <h4>
+                  Analogi Dunia Nyata: Mesin Penjual Otomatis (Vending Machine)
+                </h4>
+                <p>
+                  Saat menekan tombol <strong>1</strong>, mesin mengeluarkan air
+                  mineral. Menekan tombol <strong>2</strong> mengeluarkan teh
+                  botol. Menekan tombol <strong>3</strong> mengeluarkan kopi.
+                  Jika menekan tombol yang tidak terdaftar, layar menampilkan
+                  pesan <em>"Pilihan tidak valid"</em> (seperti blok
+                  <code>default</code>).
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="mengapa-switch" class="content-section">
+            <h2>2. Mengapa Menggunakan Switch-Case?</h2>
+            <p>
+              Ketika kamu harus mengecek satu variabel yang sama terhadap banyak
+              pilihan nilai pasti, deretan <code>else if</code> bisa menjadi
+              panjang dan berulang. <code>switch-case</code> membuat kode jauh
+              lebih bersih dan mudah dibaca:
+            </p>
+
+            <!-- Perbandingan Kode -->
+            <div class="comparison-grid">
+              <div class="code-box bad-practice">
+                <span class="code-label">Else-If Berulang (Kurang Rapi)</span>
+                <pre><code>if (hari == 1) {
+    printf("Senin\n");
+} else if (hari == 2) {
+    printf("Selasa\n");
+} else if (hari == 3) {
+    printf("Rabu\n");
+} else {
+    printf("Tidak valid\n");
+}</code></pre>
+              </div>
+
+              <div class="code-box good-practice">
+                <span class="code-label">Menggunakan Switch-Case (Baik)</span>
+                <pre><code>switch (hari) {
+    case 1: printf("Senin\n"); break;
+    case 2: printf("Selasa\n"); break;
+    case 3: printf("Rabu\n"); break;
+    default: printf("Tidak valid\n");
+}</code></pre>
+              </div>
+            </div>
+
+            <p>
+              Selain lebih ringkas, <code>switch-case</code> memudahkan kamu
+              menambah atau menghapus opsi pilihan tanpa merusak struktur logika
+              yang sudah ada.
+            </p>
+          </section>
+
+          <section id="komponen-utama" class="content-section">
+            <h2>3. Komponen Utama Switch-Case</h2>
+            <p>
+              Sebuah blok <code>switch-case</code> yang lengkap tersusun dari
+              empat kata kunci utama:
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <strong><code>switch (ekspresi)</code>:</strong> Menerima
+                variabel atau ekspresi yang nilainya akan dicocokkan.
+              </li>
+              <li>
+                <strong><code>case nilai:</code>:</strong> Label nilai tetap
+                (konstanta) yang dibandingkan dengan isi <code>switch</code>.
+              </li>
+              <li>
+                <strong><code>break;</code>:</strong> Menghentikan eksekusi dan
+                keluar dari blok <code>switch</code> setelah satu
+                <code>case</code> selesai dijalankan.
+              </li>
+              <li>
+                <strong><code>default:</code>:</strong> Blok cadangan (opsional)
+                yang dijalankan jika tidak ada satu pun <code>case</code> yang
+                cocok.
+              </li>
+            </ul>
+
+            <div class="visual-diagram">
+              <h4>
+                Alur Eksekusi Switch-Case:
+                <code>Pencocokan Langsung</code>
+              </h4>
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Tahap</th>
+                      <td>[ 1 ]</td>
+                      <td>[ 2 ]</td>
+                      <td>[ 3 ]</td>
+                      <td>[ 4 ]</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Proses</th>
+                      <td class="cell-val">Evaluasi switch()</td>
+                      <td class="cell-val">Cari case Cocok</td>
+                      <td class="cell-val">Jalankan Kode</td>
+                      <td class="cell-val">Keluar via break</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="diagram-caption">
+                - Jika tidak ada <code>case</code> yang cocok, alur langsung
+                melompat ke blok <code>default</code> (jika tersedia).
+              </p>
+            </div>
+          </section>
+
+          <section id="sintaks-dasar" class="content-section">
+            <h2>4. Sintaks &amp; Contoh Dasar</h2>
+            <p>
+              Perhatikan penggunaan tanda titik dua (<code>:</code>) setelah
+              nilai <code>case</code> serta titik koma (<code>;</code>) pada
+              setiap statement di dalamnya.
+            </p>
+
+            <h3>Sintaks Umum:</h3>
+            <div class="code-box">
+              <pre><code>switch (variabel) {
+    case nilai1:
+        // Kode jika variabel == nilai1
+        break;
+    case nilai2:
+        // Kode jika variabel == nilai2
+        break;
+    default:
+        // Kode jika tidak ada yang cocok
+}</code></pre>
+            </div>
+
+            <h3>Contoh Menggunakan Tipe Data <code>char</code>:</h3>
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char grade = 'B';
+
+    switch (grade) {
+        case 'A':
+            printf("Sangat Memuaskan!\n");
+            break;
+        case 'B':
+            printf("Memuaskan!\n");
+            break;
+        case 'C':
+            printf("Cukup.\n");
+            break;
+        default:
+            printf("Grade tidak dikenali.\n");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="peran-break-default" class="content-section">
+            <h2>
+              5. Peran Penting <code>break</code> &amp; <code>default</code>
+            </h2>
+            <p>
+              Kata kunci <code>break;</code> berfungsi sebagai rem agar program
+              segera keluar dari blok <code>switch</code>. Sementara itu,
+              <code>default:</code> bekerja persis seperti
+              <code>else</code> pada percabangan <code>if-else</code>.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label"
+                >Contoh Akibat Lupa Menulis break (Fall-Through)</span
+              >
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int angka = 1;
+
+    switch (angka) {
+        case 1:
+            printf("Satu\n"); // Tidak ada break!
+        case 2:
+            printf("Dua\n");  // Ikut tereksekusi!
+            break;
+        default:
+            printf("Lainnya\n");
+    }
+    // Output:
+    // Satu
+    // Dua
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="alert-box warning">
+              <div class="alert-icon" aria-hidden="true">!</div>
+              <div>
+                <strong>Hati-hati: Lupa <code>break;</code> Memicu Bug!</strong>
+                <p>
+                  Tanpa <code>break;</code>, Bahasa C akan terus mengeksekusi
+                  kode pada <code>case</code> di bawahnya secara berurutan
+                  (disebut <em>fall-through</em>) sampai bertemu
+                  <code>break;</code> atau kurung kurawal penutup
+                  <code>}</code>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="fall-through" class="content-section">
+            <h2>6. Menggabungkan Beberapa Case (Multiple Case)</h2>
+            <p>
+              Perilaku <em>fall-through</em> tidak selalu buruk. Kamu bisa
+              memanfaatkannya secara sengaja ketika beberapa nilai
+              <code>case</code> memiliki aksi atau output yang sama persis.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label"
+                >Contoh: Cek Hari Kerja vs Akhir Pekan</span
+              >
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int hari = 6; // 1 = Senin ... 7 = Minggu
+
+    switch (hari) {
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+            printf("Ini adalah Hari Kerja (Weekday).\n");
+            break;
+        case 6:
+        case 7:
+            printf("Ini adalah Akhir Pekan (Weekend)!\n");
+            break;
+        default:
+            printf("Nomor hari harus antara 1 sampai 7.\n");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="aturan-batasan" class="content-section">
+            <h2>7. Aturan &amp; Batasan Switch-Case di Bahasa C</h2>
+            <p>
+              Tidak semua kondisi bisa ditulis dengan <code>switch-case</code>.
+              Ada beberapa aturan ketat di Bahasa C yang wajib kamu perhatikan:
+            </p>
+
+            <div class="matrix-card">
+              <h4>Tipe Data &amp; Kondisi yang Didukung:</h4>
+              <div class="matrix-grid">
+                <div class="matrix-cell header-col">Jenis</div>
+                <div class="matrix-cell header-col">Status</div>
+                <div class="matrix-cell header-col">Keterangan</div>
+
+                <div class="matrix-cell">int &amp; char</div>
+                <div class="matrix-cell">Didukung</div>
+                <div class="matrix-cell">Nilai bulat atau karakter tunggal</div>
+
+                <div class="matrix-cell">float / double / string</div>
+                <div class="matrix-cell">Tidak Bisa</div>
+                <div class="matrix-cell">Gunakan if-else atau strcmp()</div>
+              </div>
+            </div>
+
+            <h3>Hal yang Dilarang di Dalam <code>case</code>:</h3>
+            <div class="code-box">
+              <pre><code>// SALAH: Tidak boleh pakai rentang kondisi seperti &gt; atau &lt;
+// case &gt; 80:  -&gt; ERROR!
+
+// SALAH: Tidak boleh pakai variabel biasa sebagai label case
+// case x:     -&gt; ERROR! (Harus konstanta seperti 1, 'A', dll.)
+
+// SALAH: Tidak boleh ada dua case dengan nilai yang sama
+// case 1: ... case 1: ... -&gt; ERROR!</code></pre>
+            </div>
+          </section>
+
+          <section id="contoh-kasus" class="content-section">
+            <h2>8. Contoh Kasus: Kalkulator Mini dengan Switch-Case</h2>
+            <p>
+              Berikut adalah contoh program kalkulator sederhana yang membaca
+              operator (<code>+</code>, <code>-</code>, <code>*</code>,
+              <code>/</code>) dari pengguna dan memilih perhitungannya memakai
+              <code>switch-case</code>:
+            </p>
+
+            <div class="code-box">
+              <span class="code-label"
+                >Program Kalkulator Sederhana (Bahasa C)</span
+              >
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    char op;
+    double a, b;
+
+    printf("Masukkan operator (+, -, *, /): ");
+    scanf(" %c", &amp;op);
+    printf("Masukkan dua angka (pisahkan spasi): ");
+    scanf("%lf %lf", &amp;a, &amp;b);
+
+    switch (op) {
+        case '+':
+            printf("Hasil: %.2lf\n", a + b);
+            break;
+        case '-':
+            printf("Hasil: %.2lf\n", a - b);
+            break;
+        case '*':
+            printf("Hasil: %.2lf\n", a * b);
+            break;
+        case '/':
+            if (b != 0)
+                printf("Hasil: %.2lf\n", a / b);
+            else
+                printf("Error: Tidak bisa membagi dengan nol!\n");
+            break;
+        default:
+            printf("Operator tidak dikenal.\n");
+    }
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>9. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>Cocok untuk Nilai Pasti</strong>
+                  <p>
+                    <code>switch-case</code> ideal untuk mencocokkan satu
+                    variabel terhadap banyak pilihan konstanta (seperti menu).
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong
+                    >Hanya <code>int</code> &amp; <code>char</code></strong
+                  >
+                  <p>
+                    Di Bahasa C, <code>switch</code> hanya menerima tipe
+                    bilangan bulat (<code>int</code>) atau karakter
+                    (<code>char</code>), bukan <code>float</code> atau string.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>Wajib Paham <code>break;</code></strong>
+                  <p>
+                    Tulis <code>break;</code> di akhir tiap
+                    <code>case</code> untuk mencegah eksekusi berlanjut ke
+                    <code>case</code> di bawahnya.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Gunakan <code>default:</code></strong>
+                  <p>
+                    Sertakan blok <code>default:</code> untuk menangani input
+                    yang tidak cocok dengan pilihan mana pun.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>10. Uji Pemahaman &amp; Latihan Mandiri</h2>
+            <p>
+              Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
+              logika berikut:
+            </p>
+
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Apakah kita bisa menggunakan variabel bertipe
+                  <code>float</code> di dalam ekspresi
+                  <code>switch (nilai)</code> pada Bahasa C?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Tidak Bisa</strong>
+                    <p>
+                      Di Bahasa C, <code>switch</code> hanya mendukung tipe data
+                      integral seperti <code>int</code> dan <code>char</code>.
+                      Untuk tipe <code>float</code> atau <code>double</code>,
+                      gunakan <code>if-else</code>.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 2:</h4>
+                <p>
+                  Kapan blok <code>default:</code> di dalam
+                  <code>switch-case</code> akan dieksekusi?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong
+                      >Jawaban: Ketika tidak ada <code>case</code> yang
+                      cocok</strong
+                    >
+                    <p>
+                      Blok <code>default:</code> berjalan sebagai cadangan jika
+                      nilai ekspresi pada <code>switch</code> tidak sama dengan
+                      satu pun label <code>case</code> yang didefinisikan.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item challenge">
+                <h4>Tantangan Coding Mini:</h4>
+                <p>
+                  Buatlah potongan kode <code>switch-case</code> untuk mengecek
+                  variabel <code>char huruf</code>: jika <code>'a'</code>,
+                  <code>'i'</code>, <code>'u'</code>, <code>'e'</code>, atau
+                  <code>'o'</code> cetak <strong>"Huruf Vokal"</strong>, selain
+                  itu cetak <strong>"Huruf Konsonan"</strong>!
+                </p>
+                <details>
+                  <summary>Lihat Petunjuk / Clue Solusi</summary>
+                  <div class="answer-content">
+                    <p>
+                      Gabungkan kelima huruf vokal menggunakan multiple case:
+                    </p>
+                    <code
+                      >switch (huruf) {<br />&nbsp;&nbsp;case 'a': case 'i':
+                      case 'u': case 'e': case 'o':<br />&nbsp;&nbsp;&nbsp;&nbsp;printf("Huruf
+                      Vokal"); break;<br />&nbsp;&nbsp;default:<br />&nbsp;&nbsp;&nbsp;&nbsp;printf("Huruf
+                      Konsonan");<br />}</code
+                    >
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination" aria-label="Navigasi materi">
+            <a href="../DDP.html" class="btn-nav btn-prev">
+              <span class="nav-arrow" aria-hidden="true">←</span>
+              <div>
+                <span class="nav-sub">Kembali ke Daftar</span>
+                <span class="nav-title">Menu Materi DDP</span>
+              </div>
+            </a>
+            <a href="procedure_function.html" class="btn-nav btn-next">
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Perulangan (Loop)</span>
+              </div>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a
+            href="../../../Tampilan%20About%20Us/about_us.html"
+            class="link-footer"
+            >About Us</a
+          >
+          •
+          <a href="../../../Tampilan Help Web/help.html" class="link-footer"
+            >Pusat Bantuan</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

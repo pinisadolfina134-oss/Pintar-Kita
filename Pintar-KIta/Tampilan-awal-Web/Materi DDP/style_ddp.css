@@ -1,14 +1,17 @@
 :root {
-  --bg-dark: #111827; /* aku ubah yah warna nya ke gini biar serasi dengan logo */
+  --bg-dark: #111827;
+  /* aku ubah yah warna nya ke gini biar serasi dengan logo */
   --card-bg: #0b1220;
   --text-main: #f1f5f9;
   --text-sub: #94a3b8;
   --accent-purple: #e8e5f1;
-  --accent-cyan: #38bdf8; /* biru logo */
+  --accent-cyan: #38bdf8;
+  /* biru logo */
   --border-color: rgba(148, 163, 184, 0.15);
   --gradient-text: linear-gradient(135deg, #38bdf8, #e8e5f1);
   --gradient-btn: linear-gradient(135deg, #38bdf8, #0ea5e9);
 }
+
 * {
   margin: 0;
   padding: 0;
@@ -411,5 +414,75 @@ footer {
 
   .card-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ===== About Us (footer) ===== */
+.about-us {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 1.5rem auto;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.about-us h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.about-desc {
+  margin-bottom: 1.5rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1.25rem;
+}
+
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1.25rem 1rem;
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--text-sub);
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  transition: transform 0.3s, border-color 0.3s;
+}
+
+.team-member:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-cyan);
+}
+
+.team-photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #1f2937;
+  /* warna cadangan kalau foto belum ada */
+  border: 3px solid var(--accent-cyan);
+}
+
+.team-name {
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.team-link {
+  font-size: 0.85rem;
+  color: var(--accent-cyan);
+}
+
+@media (max-width: 768px) {
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }

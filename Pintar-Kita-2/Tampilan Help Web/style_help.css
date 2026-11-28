@@ -1,0 +1,82 @@
+:root {
+  --bg-dark: #111827; /* aku ubah yah warna nya ke gini biar serasi dengan logo */
+  --card-bg: #0b1220;
+  --text-main: #f1f5f9;
+  --text-sub: #94a3b8;
+  --accent-purple: #e8e5f1;
+  --accent-cyan: #38bdf8; /* biru logo */
+  --border-color: rgba(148, 163, 184, 0.15);
+  --gradient-text: linear-gradient(135deg, #38bdf8, #e8e5f1);
+  --gradient-btn: linear-gradient(135deg, #38bdf8, #0ea5e9);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: var(--text-main);
+  background-color: #111827;
+} /* <-- Perbaikan 1: kurung penutup ditambahkan */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid rgba(237, 205, 205, 0.08);
+  background-color: rgba(1, 4, 15, 0.8);
+}
+
+nav a {
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-weight: 500;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo-icon {
+  width: auto; /* <-- Perbaikan 2: sebelumnya '600p' (tidak valid). Gunakan 'auto' agar UI tidak berubah, atau ganti ke '600px' jika memang itu tujuannya */
+  height: 75px;
+  object-fit: contain;
+}
+
+.logo span {
+  color: var(--accent-purple);
+}
+
+.help-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: transparent;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+.faq-item {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(192, 227, 223, 0.15);
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition:
+    background-color 0.3s ease-in-out,
+    transform 0.3s ease-in-out;
+}
+
+.faq-item:hover {
+  background: rgba(240, 236, 236, 0.08);
+  transform: translateY(-8px);
+  border-color: rgba(253, 255, 255, 0.4);
+}

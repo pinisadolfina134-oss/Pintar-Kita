@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Materi Operator - Dasar-Dasar Pemrograman | PintarKita</title>
+    <link rel="stylesheet" href="style_operator.css" />
+  </head>
+
+  <body>
+    <header>
+      <div class="logo">
+        <img
+          src="../../../Asset/PintarKita_logo_referensi.svg"
+          alt="Logo Pintar Kita"
+          class="logo-icon"
+        />
+      </div>
+      <nav aria-label="Navigasi utama">
+        <a href="../../../Tampilan Awal Web/Web Selamat Datang/">Home</a>
+        <a href="../../../Tampilan Help Web/help.html">Help</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <!-- Breadcrumb Navigasi -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../../index.html">Home</a>
+        <span class="separator" aria-hidden="true">/</span>
+        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+        <span class="separator" aria-hidden="true">/</span>
+        <span class="current">Operator</span>
+      </nav>
+
+      <section class="materi-hero">
+        <span class="badge">Dasar-Dasar Pemrograman</span>
+        <h1>Memahami Konsep <span>Operator</span></h1>
+        <p class="hero-desc">
+          Pelajari berbagai simbol operasi dalam pemrograman mulai dari
+          aritmatika, penugasan, perbandingan, logika, hingga urutan prioritas
+          agar kamu dapat mengolah data dan mengambil keputusan dengan tepat.
+        </p>
+        <div class="meta-info">
+          <span class="meta-item">Estimasi Belajar: 20 Menit</span>
+          <span class="meta-item">Tingkat: Pemula</span>
+          <span class="meta-item">Bahasa: C / Algoritma</span>
+        </div>
+      </section>
+
+      <div class="content-wrapper">
+        <aside class="toc-sidebar">
+          <div class="toc-box">
+            <h2>Daftar Isi Materi</h2>
+            <ul class="toc-list">
+              <li>
+                <a href="#pengertian">1. Apa Itu Operator?</a>
+              </li>
+              <li>
+                <a href="#mengapa-operator">2. Mengapa Operator Penting?</a>
+              </li>
+              <li>
+                <a href="#jenis-operator">3. Jenis-Jenis Operator</a>
+              </li>
+              <li>
+                <a href="#operator-aritmatika">4. Operator Aritmatika</a>
+              </li>
+              <li>
+                <a href="#operator-penugasan">5. Operator Penugasan</a>
+              </li>
+              <li>
+                <a href="#operator-perbandingan-logika"
+                  >6. Perbandingan &amp; Logika</a
+                >
+              </li>
+              <li>
+                <a href="#prioritas-operator">7. Urutan Prioritas Operator</a>
+              </li>
+              <li><a href="#contoh-kasus">8. Contoh Studi Kasus</a></li>
+              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+              <li><a href="#latihan">10. Uji Pemahaman</a></li>
+            </ul>
+          </div>
+        </aside>
+
+        <article class="materi-body">
+          <!-- 1. Pengertian Operator -->
+          <section id="pengertian" class="content-section">
+            <h2>1. Apa Itu Operator?</h2>
+            <p>
+              <strong>Operator</strong> adalah simbol atau tanda khusus yang
+              digunakan untuk melakukan operasi tertentu terhadap satu atau
+              lebih nilai maupun variabel. Nilai atau variabel yang dikenai
+              operasi disebut <strong>Operand</strong>. Misalnya, pada ekspresi
+              <code>a + b</code>, simbol <code>+</code> adalah operator,
+              sedangkan <code>a</code> dan <code>b</code> adalah operand.
+            </p>
+
+            <div class="analogi-card">
+              <div class="analogi-icon" aria-hidden="true">i</div>
+              <div>
+                <h4>Analogi Dunia Nyata: Tombol Kalkulator</h4>
+                <p>
+                  Operator ibarat tombol fungsi pada kalkulator (seperti
+                  <strong>+</strong>, <strong>-</strong>, <strong>×</strong>,
+                  <strong>÷</strong>). Angka-angka yang kamu ketik adalah
+                  <em>operand</em>, dan tombol fungsi yang menentukan bagaimana
+                  angka tersebut diproses adalah <em>operator</em>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="mengapa-operator" class="content-section">
+            <h2>2. Mengapa Operator Sangat Penting?</h2>
+            <p>
+              Tanpa operator, program hanya bisa menyimpan data secara pasif
+              tanpa mampu menghitung, membandingkan, atau mengubah nilai
+              variabel secara efisien:
+            </p>
+
+            <!-- Perbandingan Kode -->
+            <div class="comparison-grid">
+              <div class="code-box bad-practice">
+                <span class="code-label">Penulisan Kurang Efisien</span>
+                <pre><code>int skor = 10;
+skor = skor + 5;
+skor = skor + 1;
+// Panjang dan berulang untuk
+// operasi sederhana</code></pre>
+              </div>
+
+              <div class="code-box good-practice">
+                <span class="code-label"
+                  >Menggunakan Operator Ringkas (Baik)</span
+                >
+                <pre><code>int skor = 10;
+skor += 5; // Tambah 5
+skor++;    // Tambah 1 (Increment)
+// Lebih ringkas, cepat dibaca,
+// dan standar di Bahasa C!</code></pre>
+              </div>
+            </div>
+
+            <p>
+              Penggunaan operator yang tepat membuat logika perhitungan dan
+              pengambilan keputusan di dalam program menjadi jauh lebih ringkas,
+              jelas, dan akurat.
+            </p>
+          </section>
+
+          <section id="jenis-operator" class="content-section">
+            <h2>3. Jenis-Jenis Operator dalam Bahasa C</h2>
+            <p>
+              Secara umum, operator dasar yang paling sering digunakan dalam
+              Bahasa C terbagi menjadi beberapa kategori utama:
+            </p>
+
+            <ul class="feature-list">
+              <li>
+                <strong>Operator Aritmatika:</strong> Melakukan perhitungan
+                matematika seperti tambah, kurang, kali, bagi, dan sisa bagi.
+              </li>
+              <li>
+                <strong>Operator Penugasan (Assignment):</strong> Memberikan
+                atau memperbarui nilai ke dalam suatu variabel.
+              </li>
+              <li>
+                <strong>Operator Perbandingan (Relasional):</strong>
+                Membandingkan dua nilai dan menghasilkan benar (<code>1</code>)
+                atau salah (<code>0</code>).
+              </li>
+              <li>
+                <strong>Operator Logika:</strong> Menggabungkan atau membalikkan
+                hasil dari satu atau lebih kondisi logika.
+              </li>
+            </ul>
+
+            <div class="visual-diagram">
+              <h4>
+                Kategori Utama Operator Bahasa C:
+                <code>Simbol Dasar</code>
+              </h4>
+              <div class="array-table-wrapper">
+                <table class="array-table">
+                  <thead>
+                    <tr>
+                      <th>Kategori</th>
+                      <td>Aritmatika</td>
+                      <td>Penugasan</td>
+                      <td>Relasional</td>
+                      <td>Logika</td>
+                      <td>Inc / Dec</td>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th>Contoh</th>
+                      <td class="cell-val">+ - * / %</td>
+                      <td class="cell-val">= += -=</td>
+                      <td class="cell-val">== != &gt; &lt;</td>
+                      <td class="cell-val">&amp;&amp; || !</td>
+                      <td class="cell-val">++ --</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="diagram-caption">
+                - Setiap kategori memiliki fungsi spesifik, mulai dari operasi
+                angka hingga evaluasi kondisi percabangan.
+              </p>
+            </div>
+          </section>
+
+          <section id="operator-aritmatika" class="content-section">
+            <h2>4. Operator Aritmatika</h2>
+            <p>
+              Operator aritmatika digunakan untuk operasi matematika dasar.
+              Selain penjumlahan (<code>+</code>), pengurangan (<code>-</code>),
+              perkalian (<code>*</code>), dan pembagian (<code>/</code>), Bahasa
+              C memiliki operator <strong>Modulus (<code>%</code>)</strong>
+              untuk mencari sisa pembagian bilangan bulat.
+            </p>
+
+            <h3>Contoh Penggunaan Operator Aritmatika:</h3>
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 10, b = 3;
+
+    printf("Penjumlahan : %d\n", a + b); // 13
+    printf("Pengurangan : %d\n", a - b); // 7
+    printf("Perkalian   : %d\n", a * b); // 30
+    printf("Pembagian   : %d\n", a / b); // 3 (pembagian integer)
+    printf("Sisa Bagi   : %d\n", a % b); // 1
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="alert-box warning">
+              <div class="alert-icon" aria-hidden="true">!</div>
+              <div>
+                <strong>Hati-hati: Pembagian Integer &amp; Modulus!</strong>
+                <p>
+                  Jika kedua operand bertipe <code>int</code>, hasil
+                  <code>10 / 3</code> adalah <code>3</code> (bagian desimal
+                  dibuang). Selain itu, operator modulus <code>%</code> hanya
+                  bisa digunakan untuk bilangan bulat (<code>int</code>), tidak
+                  bisa untuk <code>float</code> atau <code>double</code>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="operator-penugasan" class="content-section">
+            <h2>5. Operator Penugasan &amp; Increment/Decrement</h2>
+            <p>
+              Operator penugasan (<code>=</code>) mengisi nilai dari sisi kanan
+              ke variabel di sisi kiri. Kamu juga bisa menggabungkannya dengan
+              aritmatika (<code>+=</code>, <code>-=</code>, <code>*=</code>,
+              <code>/=</code>) atau memakai <code>++</code> dan <code>--</code>
+              untuk menambah/mengurangi 1.
+            </p>
+
+            <div class="code-box">
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int x = 10;
+
+    x += 5;  // Sama dengan: x = x + 5  -&gt; hasil: 15
+    x -= 3;  // Sama dengan: x = x - 3  -&gt; hasil: 12
+    x *= 2;  // Sama dengan: x = x * 2  -&gt; hasil: 24
+    x++;     // Increment (+1)          -&gt; hasil: 25
+    x--;     // Decrement (-1)          -&gt; hasil: 24
+
+    printf("Nilai akhir x: %d\n", x);
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="operator-perbandingan-logika" class="content-section">
+            <h2>6. Operator Perbandingan &amp; Logika</h2>
+            <p>
+              <strong>Operator Perbandingan</strong> membandingkan dua nilai,
+              sedangkan <strong>Operator Logika</strong> menggabungkan beberapa
+              kondisi. Di Bahasa C, hasil
+              <em>Benar (True)</em> direpresentasikan dengan angka
+              <code>1</code> dan <em>Salah (False)</em> dengan angka
+              <code>0</code>.
+            </p>
+
+            <div class="code-box">
+              <span class="code-label"
+                >Contoh: Evaluasi Perbandingan &amp; Logika</span
+              >
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int nilai = 80;
+    int hadir = 1; // 1 = True (Hadir)
+
+    // Operator Perbandingan
+    printf("nilai == 80 : %d\n", nilai == 80); // 1 (True)
+    printf("nilai &gt; 90  : %d\n", nilai &gt; 90);  // 0 (False)
+    printf("nilai != 50 : %d\n", nilai != 50); // 1 (True)
+
+    // Operator Logika: AND (&amp;&amp;), OR (||), NOT (!)
+    printf("Lulus (&amp;&amp;)  : %d\n", (nilai &gt;= 75) &amp;&amp; (hadir == 1)); // 1
+    printf("Salah satu  : %d\n", (nilai &gt;= 90) || (hadir == 1)); // 1
+    printf("Kebalikan ! : %d\n", !hadir);                        // 0
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="prioritas-operator" class="content-section">
+            <h2>7. Urutan Prioritas Operator (Precedence)</h2>
+            <p>
+              Ketika terdapat beberapa operator dalam satu baris ekspresi,
+              komputer tidak selalu menghitungnya dari kiri ke kanan, melainkan
+              mengikuti aturan <strong>urutan prioritas</strong> (seperti aturan
+              matematika).
+            </p>
+
+            <h3>Urutan Eksekusi Dasar:</h3>
+            <div class="code-box">
+              <pre><code>( ) Kurung -&gt; *, /, % -&gt; +, - -&gt; Perbandingan -&gt; Logika -&gt; = (Penugasan)</code></pre>
+            </div>
+
+            <div class="matrix-card">
+              <h4>Contoh Perbedaan Hasil Karena Prioritas:</h4>
+              <div class="matrix-grid">
+                <div class="matrix-cell header-col">Ekspresi</div>
+                <div class="matrix-cell header-col">Proses Hitung</div>
+                <div class="matrix-cell header-col">Hasil</div>
+
+                <div class="matrix-cell">2 + 3 * 4</div>
+                <div class="matrix-cell">2 + (3 * 4)</div>
+                <div class="matrix-cell">14</div>
+
+                <div class="matrix-cell">(2 + 3) * 4</div>
+                <div class="matrix-cell">5 * 4</div>
+                <div class="matrix-cell">20</div>
+              </div>
+            </div>
+
+            <h3>Tips Praktis:</h3>
+            <div class="code-box">
+              <pre><code>// Gunakan tanda kurung () untuk memperjelas prioritas
+int hasil1 = 10 + 5 * 2;   // 20 (perkalian didahulukan)
+int hasil2 = (10 + 5) * 2; // 30 (kurung didahulukan)</code></pre>
+            </div>
+          </section>
+
+          <section id="contoh-kasus" class="content-section">
+            <h2>8. Contoh Kasus: Cek Diskon &amp; Total Belanja</h2>
+            <p>
+              Berikut adalah contoh program lengkap yang menggabungkan operator
+              aritmatika, penugasan, perbandingan, dan logika untuk menghitung
+              total belanja serta mengecek kelayakan diskon:
+            </p>
+
+            <div class="code-box">
+              <span class="code-label"
+                >Program Kasir Sederhana dengan Berbagai Operator</span
+              >
+              <pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int harga = 50000, jumlah = 3;
+    int total, diskon = 0;
+    int member = 1; // 1 = Member, 0 = Bukan Member
+
+    // Operator Aritmatika (*)
+    total = harga * jumlah; // 150000
+
+    // Operator Perbandingan (&gt;=) dan Logika (&amp;&amp;)
+    if (total &gt;= 100000 &amp;&amp; member == 1) {
+        diskon = total * 10 / 100; // Diskon 10%
+    }
+
+    // Operator Penugasan (-=)
+    total -= diskon;
+
+    printf("Diskon didapat : Rp %d\n", diskon);
+    printf("Total bayar    : Rp %d\n", total);
+
+    return 0;
+}</code></pre>
+            </div>
+          </section>
+
+          <section id="rangkuman" class="content-section">
+            <h2>9. Rangkuman Materi</h2>
+            <div class="summary-cards">
+              <div class="summary-item">
+                <span class="summary-num">1</span>
+                <div>
+                  <strong>Operator &amp; Operand</strong>
+                  <p>
+                    Operator adalah simbol operasi (seperti <code>+</code>),
+                    sedangkan operand adalah nilai/variabel yang diproses.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">2</span>
+                <div>
+                  <strong>Aritmatika &amp; Penugasan</strong>
+                  <p>
+                    Gunakan <code>+ - * / %</code> untuk menghitung, serta
+                    <code>= += -= ++ --</code> untuk memperbarui nilai variabel.
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">3</span>
+                <div>
+                  <strong>Perbandingan &amp; Logika</strong>
+                  <p>
+                    Operator seperti <code>==</code>, <code>&gt;</code>,
+                    <code>&amp;&amp;</code>, dan <code>||</code> menghasilkan
+                    nilai <code>1</code> (True) atau <code>0</code> (False).
+                  </p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <span class="summary-num">4</span>
+                <div>
+                  <strong>Gunakan Tanda Kurung</strong>
+                  <p>
+                    Perkalian dan pembagian didahulukan dari penjumlahan; pakai
+                    <code>( )</code> agar urutan hitung selalu jelas.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="latihan" class="content-section">
+            <h2>10. Uji Pemahaman &amp; Latihan Mandiri</h2>
+            <p>
+              Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
+              logika berikut:
+            </p>
+
+            <div class="quiz-box">
+              <div class="quiz-item">
+                <h4>Pertanyaan 1:</h4>
+                <p>
+                  Berapakah hasil dari ekspresi <code>17 % 5</code> dalam Bahasa
+                  C?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: 2</strong>
+                    <p>
+                      Operator <code>%</code> (modulus) menghasilkan sisa bagi.
+                      Karena <code>17 / 5 = 3</code> dengan sisa <code>2</code>,
+                      maka hasilnya adalah <code>2</code>.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item">
+                <h4>Pertanyaan 2:</h4>
+                <p>
+                  Apa perbedaan antara <code>x = 5</code> dan
+                  <code>x == 5</code> dalam Bahasa C?
+                </p>
+                <details>
+                  <summary>Lihat Kunci Jawaban</summary>
+                  <div class="answer-content">
+                    <strong>Jawaban: Penugasan vs Perbandingan</strong>
+                    <p>
+                      <code>x = 5</code> adalah operator penugasan yang mengisi
+                      variabel <code>x</code> dengan nilai 5. Sedangkan
+                      <code>x == 5</code> adalah operator perbandingan untuk
+                      mengecek apakah nilai <code>x</code> sama dengan 5.
+                    </p>
+                  </div>
+                </details>
+              </div>
+
+              <div class="quiz-item challenge">
+                <h4>Tantangan Coding Mini:</h4>
+                <p>
+                  Buatlah potongan kode C untuk mengecek apakah sebuah variabel
+                  <code>int angka = 14;</code> merupakan
+                  <strong>bilangan genap</strong> menggunakan operator modulus
+                  <code>%</code> dan perbandingan <code>==</code>!
+                </p>
+                <details>
+                  <summary>Lihat Petunjuk / Clue Solusi</summary>
+                  <div class="answer-content">
+                    <p>Bilangan genap selalu habis dibagi 2 (sisa bagi 0):</p>
+                    <code
+                      >int angka = 14;<br />int isGenap = (angka % 2 == 0);<br />printf("Genap?
+                      %d\n", isGenap); // Output: 1 (True)</code
+                    >
+                  </div>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <nav class="materi-pagination" aria-label="Navigasi materi">
+            <a href="../DDP.html" class="btn-nav btn-prev">
+              <span class="nav-arrow" aria-hidden="true">←</span>
+              <div>
+                <span class="nav-sub">Kembali ke Daftar</span>
+                <span class="nav-title">Menu Materi DDP</span>
+              </div>
+            </a>
+            <a href="procedure_function.html" class="btn-nav btn-next">
+              <div>
+                <span class="nav-sub">Materi Selanjutnya</span>
+                <span class="nav-title">Percabangan (If-Else)</span>
+              </div>
+              <span class="nav-arrow" aria-hidden="true">→</span>
+            </a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+        <p>
+          <a
+            href="../../../Tampilan%20About%20Us/about_us.html"
+            class="link-footer"
+            >About Us</a
+          >
+          •
+          <a href="../../../Tampilan Help Web/help.html" class="link-footer"
+            >Pusat Bantuan</a
+          >
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

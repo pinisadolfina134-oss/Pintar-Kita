@@ -1,142 +1,135 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Materi Struktur Dasar Program - Dasar-Dasar Pemrograman | PintarKita
-    </title>
-    <link rel="stylesheet" href="style_struktur.css" />
-  </head>
 
-  <body>
-    <header>
-      <div class="logo">
-        <img
-          src="../../../Asset/PintarKita_logo_referensi.svg"
-          alt="Logo Pintar Kita"
-          class="logo-icon"
-        />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    Materi Struktur Dasar Program - Dasar-Dasar Pemrograman | PintarKita
+  </title>
+  <link rel="stylesheet" href="style_struktur.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="../../../Asset/PintarKita_logo_referensi.svg" alt="Logo Pintar Kita" class="logo-icon" />
+    </div>
+    <nav aria-label="Navigasi utama">
+      <a href="../../../Tampilan Awal Web/Web Selamat Datang/">Home</a>
+      <a href="../../../Tampilan Help Web/help.html">Help</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb Navigasi -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <span class="current">Struktur Dasar Program</span>
+    </nav>
+
+    <section class="materi-hero">
+      <span class="badge">Dasar-Dasar Pemrograman</span>
+      <h1>Memahami Konsep <span>Struktur Dasar Program</span></h1>
+      <p class="hero-desc">
+        Pelajari anatomi penulisan kode program yang benar, mulai dari file
+        header, fungsi utama, blok perintah, hingga penggunaan komentar agar
+        program mudah dibaca dan bebas error.
+      </p>
+      <div class="meta-info">
+        <span class="meta-item">Estimasi Belajar: 15 Menit</span>
+        <span class="meta-item">Tingkat: Pemula</span>
+        <span class="meta-item">Bahasa: C / Algoritma</span>
       </div>
-      <nav aria-label="Navigasi utama">
-        <a href="../../../Tampilan Awal Web/Web Selamat Datang/">Home</a>
-        <a href="../../../Tampilan Help Web/help.html">Help</a>
-      </nav>
-    </header>
+    </section>
 
-    <main class="container">
-      <!-- Breadcrumb Navigasi -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../../index.html">Home</a>
-        <span class="separator" aria-hidden="true">/</span>
-        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
-        <span class="separator" aria-hidden="true">/</span>
-        <span class="current">Struktur Dasar Program</span>
-      </nav>
-
-      <section class="materi-hero">
-        <span class="badge">Dasar-Dasar Pemrograman</span>
-        <h1>Memahami Konsep <span>Struktur Dasar Program</span></h1>
-        <p class="hero-desc">
-          Pelajari anatomi penulisan kode program yang benar, mulai dari file
-          header, fungsi utama, blok perintah, hingga penggunaan komentar agar
-          program mudah dibaca dan bebas error.
-        </p>
-        <div class="meta-info">
-          <span class="meta-item">Estimasi Belajar: 15 Menit</span>
-          <span class="meta-item">Tingkat: Pemula</span>
-          <span class="meta-item">Bahasa: C / Algoritma</span>
+    <div class="content-wrapper">
+      <aside class="toc-sidebar">
+        <div class="toc-box">
+          <h2>Daftar Isi Materi</h2>
+          <ul class="toc-list">
+            <li>
+              <a href="#pengertian">1. Apa Itu Struktur Dasar Program?</a>
+            </li>
+            <li>
+              <a href="#mengapa-struktur">2. Mengapa Struktur Penting?</a>
+            </li>
+            <li>
+              <a href="#bagian-utama">3. Anatomi Program Bahasa C</a>
+            </li>
+            <li>
+              <a href="#preprocessor-header">4. Preprocessor &amp; File Header</a>
+            </li>
+            <li>
+              <a href="#fungsi-main">5. Fungsi main() &amp; Blok Kode</a>
+            </li>
+            <li>
+              <a href="#statement-komentar">6. Statement &amp; Komentar</a>
+            </li>
+            <li>
+              <a href="#alur-eksekusi">7. Aturan Sintaks &amp; Alur Kerja</a>
+            </li>
+            <li><a href="#contoh-kasus">8. Contoh Studi Kasus</a></li>
+            <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+            <li><a href="#latihan">10. Uji Pemahaman</a></li>
+          </ul>
         </div>
-      </section>
+      </aside>
 
-      <div class="content-wrapper">
-        <aside class="toc-sidebar">
-          <div class="toc-box">
-            <h2>Daftar Isi Materi</h2>
-            <ul class="toc-list">
-              <li>
-                <a href="#pengertian">1. Apa Itu Struktur Dasar Program?</a>
-              </li>
-              <li>
-                <a href="#mengapa-struktur">2. Mengapa Struktur Penting?</a>
-              </li>
-              <li>
-                <a href="#bagian-utama">3. Anatomi Program Bahasa C</a>
-              </li>
-              <li>
-                <a href="#preprocessor-header"
-                  >4. Preprocessor &amp; File Header</a
-                >
-              </li>
-              <li>
-                <a href="#fungsi-main">5. Fungsi main() &amp; Blok Kode</a>
-              </li>
-              <li>
-                <a href="#statement-komentar">6. Statement &amp; Komentar</a>
-              </li>
-              <li>
-                <a href="#alur-eksekusi">7. Aturan Sintaks &amp; Alur Kerja</a>
-              </li>
-              <li><a href="#contoh-kasus">8. Contoh Studi Kasus</a></li>
-              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
-              <li><a href="#latihan">10. Uji Pemahaman</a></li>
-            </ul>
-          </div>
-        </aside>
+      <article class="materi-body">
+        <!-- 1. Pengertian Struktur Dasar Program -->
+        <section id="pengertian" class="content-section">
+          <h2>1. Apa Itu Struktur Dasar Program?</h2>
+          <p>
+            <strong>Struktur Dasar Program</strong> adalah kerangka atau
+            susunan baku dalam menuliskan kode program agar dapat dikenali,
+            dikompilasi, dan dijalankan oleh komputer. Setiap bahasa
+            pemrograman memiliki aturan kerangka masing-masing, termasuk
+            Bahasa C yang tersusun atas bagian <em>header</em>, fungsi utama
+            <code>main()</code>, dan tubuh program.
+          </p>
 
-        <article class="materi-body">
-          <!-- 1. Pengertian Struktur Dasar Program -->
-          <section id="pengertian" class="content-section">
-            <h2>1. Apa Itu Struktur Dasar Program?</h2>
-            <p>
-              <strong>Struktur Dasar Program</strong> adalah kerangka atau
-              susunan baku dalam menuliskan kode program agar dapat dikenali,
-              dikompilasi, dan dijalankan oleh komputer. Setiap bahasa
-              pemrograman memiliki aturan kerangka masing-masing, termasuk
-              Bahasa C yang tersusun atas bagian <em>header</em>, fungsi utama
-              <code>main()</code>, dan tubuh program.
-            </p>
-
-            <div class="analogi-card">
-              <div class="analogi-icon" aria-hidden="true">i</div>
-              <div>
-                <h4>Analogi Dunia Nyata: Surat Resmi</h4>
-                <p>
-                  Menulis program ibarat menulis surat resmi. Ada
-                  <strong>Kop Surat</strong> di bagian atas sebagai pengenal
-                  (seperti <em>Preprocessor &amp; Header</em>),
-                  <strong>Isi Surat</strong> sebagai inti pesan yang ingin
-                  disampaikan (seperti fungsi <code>main()</code>), dan
-                  <strong>Penutup</strong> sebagai tanda surat selesai (seperti
-                  <code>return 0;</code>).
-                </p>
-              </div>
+          <div class="analogi-card">
+            <div class="analogi-icon" aria-hidden="true">i</div>
+            <div>
+              <h4>Analogi Dunia Nyata: Surat Resmi</h4>
+              <p>
+                Menulis program ibarat menulis surat resmi. Ada
+                <strong>Kop Surat</strong> di bagian atas sebagai pengenal
+                (seperti <em>Preprocessor &amp; Header</em>),
+                <strong>Isi Surat</strong> sebagai inti pesan yang ingin
+                disampaikan (seperti fungsi <code>main()</code>), dan
+                <strong>Penutup</strong> sebagai tanda surat selesai (seperti
+                <code>return 0;</code>).
+              </p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="mengapa-struktur" class="content-section">
-            <h2>2. Mengapa Struktur Program Sangat Penting?</h2>
-            <p>
-              Menulis kode secara sembarangan tanpa mengikuti struktur dan
-              indentasi yang rapi akan membuat program gagal dikompilasi atau
-              sangat sulit diperbaiki saat terjadi bug:
-            </p>
+        <section id="mengapa-struktur" class="content-section">
+          <h2>2. Mengapa Struktur Program Sangat Penting?</h2>
+          <p>
+            Menulis kode secara sembarangan tanpa mengikuti struktur dan
+            indentasi yang rapi akan membuat program gagal dikompilasi atau
+            sangat sulit diperbaiki saat terjadi bug:
+          </p>
 
-            <!-- Perbandingan Kode -->
-            <div class="comparison-grid">
-              <div class="code-box bad-practice">
-                <span class="code-label">Struktur Berantakan (Buruk)</span>
-                <pre><code>#include &lt;stdio.h&gt;
+          <!-- Perbandingan Kode -->
+          <div class="comparison-grid">
+            <div class="code-box bad-practice">
+              <span class="code-label">Struktur Berantakan (Buruk)</span>
+              <pre><code>#include &lt;stdio.h&gt;
 int main(){int a=5;int b=10;
 printf("%d",a+b);return 0;}
 // Sulit dibaca &amp; rawan salah!</code></pre>
-              </div>
+            </div>
 
-              <div class="code-box good-practice">
-                <span class="code-label"
-                  >Struktur Rapi &amp; Standar (Baik)</span
-                >
-                <pre><code>#include &lt;stdio.h&gt;
+            <div class="code-box good-practice">
+              <span class="code-label">Struktur Rapi &amp; Standar (Baik)</span>
+              <pre><code>#include &lt;stdio.h&gt;
 
 int main() {
     int a = 5;
@@ -145,97 +138,97 @@ int main() {
     printf("%d\n", a + b);
     return 0;
 }</code></pre>
-              </div>
             </div>
+          </div>
 
-            <p>
-              Struktur yang jelas dan indentasi yang konsisten membuat kode
-              mudah dipahami oleh diri sendiri maupun programmer lain, serta
-              mempercepat proses pencarian kesalahan (<em>debugging</em>).
-            </p>
-          </section>
+          <p>
+            Struktur yang jelas dan indentasi yang konsisten membuat kode
+            mudah dipahami oleh diri sendiri maupun programmer lain, serta
+            mempercepat proses pencarian kesalahan (<em>debugging</em>).
+          </p>
+        </section>
 
-          <section id="bagian-utama" class="content-section">
-            <h2>3. Anatomi Program Bahasa C</h2>
-            <p>
-              Secara umum, sebuah program Bahasa C yang utuh tersusun dari
-              beberapa bagian utama berikut:
-            </p>
+        <section id="bagian-utama" class="content-section">
+          <h2>3. Anatomi Program Bahasa C</h2>
+          <p>
+            Secara umum, sebuah program Bahasa C yang utuh tersusun dari
+            beberapa bagian utama berikut:
+          </p>
 
-            <ul class="feature-list">
-              <li>
-                <strong>Preprocessor Directive:</strong> Baris yang diawali
-                tanda <code>#</code> (seperti <code>#include</code>) untuk
-                memuat pustaka sebelum kode dikompilasi.
-              </li>
-              <li>
-                <strong>Fungsi Utama (<code>main()</code>):</strong> Pintu masuk
-                wajib tempat eksekusi program dimulai.
-              </li>
-              <li>
-                <strong>Deklarasi Variabel:</strong> Bagian untuk menyiapkan
-                wadah data yang akan diolah di dalam program.
-              </li>
-              <li>
-                <strong>Statement (Perintah):</strong> Baris instruksi yang
-                dijalankan komputer secara berurutan, diakhiri titik koma
-                (<code>;</code>).
-              </li>
-            </ul>
+          <ul class="feature-list">
+            <li>
+              <strong>Preprocessor Directive:</strong> Baris yang diawali
+              tanda <code>#</code> (seperti <code>#include</code>) untuk
+              memuat pustaka sebelum kode dikompilasi.
+            </li>
+            <li>
+              <strong>Fungsi Utama (<code>main()</code>):</strong> Pintu masuk
+              wajib tempat eksekusi program dimulai.
+            </li>
+            <li>
+              <strong>Deklarasi Variabel:</strong> Bagian untuk menyiapkan
+              wadah data yang akan diolah di dalam program.
+            </li>
+            <li>
+              <strong>Statement (Perintah):</strong> Baris instruksi yang
+              dijalankan komputer secara berurutan, diakhiri titik koma
+              (<code>;</code>).
+            </li>
+          </ul>
 
-            <div class="visual-diagram">
-              <h4>
-                Urutan Susunan Program C:
-                <code>Dari Atas ke Bawah</code>
-              </h4>
-              <div class="array-table-wrapper">
-                <table class="array-table">
-                  <thead>
-                    <tr>
-                      <th>Urutan</th>
-                      <td>[ 1 ]</td>
-                      <td>[ 2 ]</td>
-                      <td>[ 3 ]</td>
-                      <td>[ 4 ]</td>
-                      <td>[ 5 ]</td>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th>Bagian</th>
-                      <td class="cell-val">Header</td>
-                      <td class="cell-val">main()</td>
-                      <td class="cell-val">Deklarasi</td>
-                      <td class="cell-val">Statement</td>
-                      <td class="cell-val">return 0</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="diagram-caption">
-                - Program dibaca dan dieksekusi secara berurutan dari bagian
-                header di paling atas hingga pernyataan penutup di bagian bawah.
-              </p>
+          <div class="visual-diagram">
+            <h4>
+              Urutan Susunan Program C:
+              <code>Dari Atas ke Bawah</code>
+            </h4>
+            <div class="array-table-wrapper">
+              <table class="array-table">
+                <thead>
+                  <tr>
+                    <th>Urutan</th>
+                    <td>[ 1 ]</td>
+                    <td>[ 2 ]</td>
+                    <td>[ 3 ]</td>
+                    <td>[ 4 ]</td>
+                    <td>[ 5 ]</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>Bagian</th>
+                    <td class="cell-val">Header</td>
+                    <td class="cell-val">main()</td>
+                    <td class="cell-val">Deklarasi</td>
+                    <td class="cell-val">Statement</td>
+                    <td class="cell-val">return 0</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </section>
-
-          <section id="preprocessor-header" class="content-section">
-            <h2>4. Preprocessor Directive &amp; File Header</h2>
-            <p>
-              <em>Preprocessor</em> adalah instruksi khusus yang diproses
-              pertama kali sebelum program benar-benar dikompilasi. Biasanya
-              digunakan untuk mengimpor <strong>File Header</strong> berisi
-              fungsi bawaan.
+            <p class="diagram-caption">
+              - Program dibaca dan dieksekusi secara berurutan dari bagian
+              header di paling atas hingga pernyataan penutup di bagian bawah.
             </p>
+          </div>
+        </section>
 
-            <h3>Sintaks Umum Memanggil Header:</h3>
-            <div class="code-box">
-              <pre><code>#include &lt;nama_header.h&gt;</code></pre>
-            </div>
+        <section id="preprocessor-header" class="content-section">
+          <h2>4. Preprocessor Directive &amp; File Header</h2>
+          <p>
+            <em>Preprocessor</em> adalah instruksi khusus yang diproses
+            pertama kali sebelum program benar-benar dikompilasi. Biasanya
+            digunakan untuk mengimpor <strong>File Header</strong> berisi
+            fungsi bawaan.
+          </p>
 
-            <h3>Contoh Header yang Sering Digunakan di Bahasa C:</h3>
-            <div class="code-box">
-              <pre><code>// 1. Standard Input Output (untuk printf dan scanf)
+          <h3>Sintaks Umum Memanggil Header:</h3>
+          <div class="code-box">
+            <pre><code>#include &lt;nama_header.h&gt;</code></pre>
+          </div>
+
+          <h3>Contoh Header yang Sering Digunakan di Bahasa C:</h3>
+          <div class="code-box">
+            <pre><code>// 1. Standard Input Output (untuk printf dan scanf)
 #include &lt;stdio.h&gt;
 
 // 2. Standard Library (untuk fungsi umum seperti exit, rand, malloc)
@@ -246,19 +239,19 @@ int main() {
 
 // 4. Math (untuk perhitungan matematika seperti sqrt, pow)
 #include &lt;math.h&gt;</code></pre>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="fungsi-main" class="content-section">
-            <h2>5. Fungsi <code>main()</code> &amp; Blok Kode</h2>
-            <p>
-              Semua kode yang ingin dijalankan harus berada di dalam blok fungsi
-              <code>main()</code>. Awal dan akhir blok ditandai dengan pasangan
-              tanda kurung kurawal <code>{</code> dan <code>}</code>.
-            </p>
+        <section id="fungsi-main" class="content-section">
+          <h2>5. Fungsi <code>main()</code> &amp; Blok Kode</h2>
+          <p>
+            Semua kode yang ingin dijalankan harus berada di dalam blok fungsi
+            <code>main()</code>. Awal dan akhir blok ditandai dengan pasangan
+            tanda kurung kurawal <code>{</code> dan <code>}</code>.
+          </p>
 
-            <div class="code-box">
-              <pre><code>#include &lt;stdio.h&gt;
+          <div class="code-box">
+            <pre><code>#include &lt;stdio.h&gt;
 
 // Awal fungsi utama
 int main() {
@@ -269,38 +262,34 @@ int main() {
     // Mengembalikan nilai 0 ke sistem operasi (tanda sukses)
     return 0;
 } // Akhir fungsi utama</code></pre>
+          </div>
+
+          <div class="alert-box warning">
+            <div class="alert-icon" aria-hidden="true">!</div>
+            <div>
+              <strong>Hati-hati: Pasangan Kurung Kurawal &amp; Titik Koma!</strong>
+              <p>
+                Setiap tanda kurung kurawal buka <code>{</code> wajib memiliki
+                pasangan penutup <code>}</code>. Selain itu, setiap statement
+                di dalam blok wajib diakhiri titik koma <code>;</code>,
+                kecuali baris preprocessor seperti <code>#include</code>.
+              </p>
             </div>
+          </div>
+        </section>
 
-            <div class="alert-box warning">
-              <div class="alert-icon" aria-hidden="true">!</div>
-              <div>
-                <strong
-                  >Hati-hati: Pasangan Kurung Kurawal &amp; Titik Koma!</strong
-                >
-                <p>
-                  Setiap tanda kurung kurawal buka <code>{</code> wajib memiliki
-                  pasangan penutup <code>}</code>. Selain itu, setiap statement
-                  di dalam blok wajib diakhiri titik koma <code>;</code>,
-                  kecuali baris preprocessor seperti <code>#include</code>.
-                </p>
-              </div>
-            </div>
-          </section>
+        <section id="statement-komentar" class="content-section">
+          <h2>6. Statement &amp; Komentar (Comments)</h2>
+          <p>
+            <strong>Statement</strong> adalah perintah yang akan dieksekusi
+            komputer, sedangkan <strong>Komentar</strong> adalah catatan
+            penjelas untuk manusia yang akan diabaikan sepenuhnya oleh
+            compiler.
+          </p>
 
-          <section id="statement-komentar" class="content-section">
-            <h2>6. Statement &amp; Komentar (Comments)</h2>
-            <p>
-              <strong>Statement</strong> adalah perintah yang akan dieksekusi
-              komputer, sedangkan <strong>Komentar</strong> adalah catatan
-              penjelas untuk manusia yang akan diabaikan sepenuhnya oleh
-              compiler.
-            </p>
-
-            <div class="code-box">
-              <span class="code-label"
-                >Contoh: Penggunaan Komentar Satu Baris &amp; Banyak Baris</span
-              >
-              <pre><code>#include &lt;stdio.h&gt;
+          <div class="code-box">
+            <span class="code-label">Contoh: Penggunaan Komentar Satu Baris &amp; Banyak Baris</span>
+            <pre><code>#include &lt;stdio.h&gt;
 
 /*
    Program: Contoh Komentar dan Statement
@@ -317,42 +306,42 @@ int main() {
     printf("Hasil akhir: %d\n", angka); // Statement output
     return 0;
 }</code></pre>
+          </div>
+        </section>
+
+        <section id="alur-eksekusi" class="content-section">
+          <h2>7. Aturan Sintaks &amp; Alur Kerja Program</h2>
+          <p>
+            Agar program berjalan sesuai harapan, kamu perlu memahami simbol
+            penting dalam struktur sintaks Bahasa C serta bagaimana komputer
+            menjalankan instruksi secara berurutan (<em>sequential</em>).
+          </p>
+
+          <h3>Pola Eksekusi Berurutan (Sequential):</h3>
+          <div class="code-box">
+            <pre><code>Statement 1 -&gt; Statement 2 -&gt; Statement 3 -&gt; return 0;</code></pre>
+          </div>
+
+          <div class="matrix-card">
+            <h4>Simbol Penting dalam Struktur Bahasa C:</h4>
+            <div class="matrix-grid">
+              <div class="matrix-cell header-col">Simbol</div>
+              <div class="matrix-cell header-col">Nama</div>
+              <div class="matrix-cell header-col">Fungsi Utama</div>
+
+              <div class="matrix-cell">;</div>
+              <div class="matrix-cell">Semicolon</div>
+              <div class="matrix-cell">Mengakhiri statement</div>
+
+              <div class="matrix-cell">{ }</div>
+              <div class="matrix-cell">Curly Braces</div>
+              <div class="matrix-cell">Membungkus blok kode</div>
             </div>
-          </section>
+          </div>
 
-          <section id="alur-eksekusi" class="content-section">
-            <h2>7. Aturan Sintaks &amp; Alur Kerja Program</h2>
-            <p>
-              Agar program berjalan sesuai harapan, kamu perlu memahami simbol
-              penting dalam struktur sintaks Bahasa C serta bagaimana komputer
-              menjalankan instruksi secara berurutan (<em>sequential</em>).
-            </p>
-
-            <h3>Pola Eksekusi Berurutan (Sequential):</h3>
-            <div class="code-box">
-              <pre><code>Statement 1 -&gt; Statement 2 -&gt; Statement 3 -&gt; return 0;</code></pre>
-            </div>
-
-            <div class="matrix-card">
-              <h4>Simbol Penting dalam Struktur Bahasa C:</h4>
-              <div class="matrix-grid">
-                <div class="matrix-cell header-col">Simbol</div>
-                <div class="matrix-cell header-col">Nama</div>
-                <div class="matrix-cell header-col">Fungsi Utama</div>
-
-                <div class="matrix-cell">;</div>
-                <div class="matrix-cell">Semicolon</div>
-                <div class="matrix-cell">Mengakhiri statement</div>
-
-                <div class="matrix-cell">{ }</div>
-                <div class="matrix-cell">Curly Braces</div>
-                <div class="matrix-cell">Membungkus blok kode</div>
-              </div>
-            </div>
-
-            <h3>Contoh Alur Eksekusi Berurutan:</h3>
-            <div class="code-box">
-              <pre><code>#include &lt;stdio.h&gt;
+          <h3>Contoh Alur Eksekusi Berurutan:</h3>
+          <div class="code-box">
+            <pre><code>#include &lt;stdio.h&gt;
 
 int main() {
     int skor = 10;      // Langkah 1: skor bernilai 10
@@ -362,23 +351,21 @@ int main() {
     printf("Skor akhir: %d\n", skor); // Output: 25
     return 0;
 }</code></pre>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="contoh-kasus" class="content-section">
-            <h2>8. Contoh Kasus: Program Lengkap Terstruktur</h2>
-            <p>
-              Berikut adalah contoh program lengkap yang menerapkan seluruh
-              bagian struktur dasar: header, komentar, fungsi
-              <code>main()</code>, deklarasi variabel, input-proses-output,
-              hingga <code>return 0</code>:
-            </p>
+        <section id="contoh-kasus" class="content-section">
+          <h2>8. Contoh Kasus: Program Lengkap Terstruktur</h2>
+          <p>
+            Berikut adalah contoh program lengkap yang menerapkan seluruh
+            bagian struktur dasar: header, komentar, fungsi
+            <code>main()</code>, deklarasi variabel, input-proses-output,
+            hingga <code>return 0</code>:
+          </p>
 
-            <div class="code-box">
-              <span class="code-label"
-                >Program Menghitung Luas &amp; Keliling Persegi</span
-              >
-              <pre><code>#include &lt;stdio.h&gt; // 1. Preprocessor / File Header
+          <div class="code-box">
+            <span class="code-label">Program Menghitung Luas &amp; Keliling Persegi</span>
+            <pre><code>#include &lt;stdio.h&gt; // 1. Preprocessor / File Header
 
 // 2. Fungsi Utama
 int main() {
@@ -401,163 +388,155 @@ int main() {
     // 7. Penutup Program
     return 0;
 }</code></pre>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="rangkuman" class="content-section">
-            <h2>9. Rangkuman Materi</h2>
-            <div class="summary-cards">
-              <div class="summary-item">
-                <span class="summary-num">1</span>
-                <div>
-                  <strong>Header (<code>#include</code>)</strong>
-                  <p>
-                    Digunakan untuk memuat pustaka fungsi bawaan seperti
-                    <code>stdio.h</code> sebelum kompilasi.
-                  </p>
-                </div>
-              </div>
-              <div class="summary-item">
-                <span class="summary-num">2</span>
-                <div>
-                  <strong>Fungsi <code>main()</code></strong>
-                  <p>
-                    Titik awal wajib bagi setiap program C; semua instruksi
-                    utama ditulis di dalam blok <code>{ }</code>.
-                  </p>
-                </div>
-              </div>
-              <div class="summary-item">
-                <span class="summary-num">3</span>
-                <div>
-                  <strong>Statement &amp; Titik Koma</strong>
-                  <p>
-                    Setiap baris perintah dieksekusi berurutan dari atas ke
-                    bawah dan wajib diakhiri tanda <code>;</code>.
-                  </p>
-                </div>
-              </div>
-              <div class="summary-item">
-                <span class="summary-num">4</span>
-                <div>
-                  <strong>Komentar &amp; Kerapian</strong>
-                  <p>
-                    Gunakan <code>//</code> atau <code>/* */</code> serta
-                    indentasi rapi agar kode mudah dipahami dan dipelihara.
-                  </p>
-                </div>
+        <section id="rangkuman" class="content-section">
+          <h2>9. Rangkuman Materi</h2>
+          <div class="summary-cards">
+            <div class="summary-item">
+              <span class="summary-num">1</span>
+              <div>
+                <strong>Header (<code>#include</code>)</strong>
+                <p>
+                  Digunakan untuk memuat pustaka fungsi bawaan seperti
+                  <code>stdio.h</code> sebelum kompilasi.
+                </p>
               </div>
             </div>
-          </section>
-
-          <section id="latihan" class="content-section">
-            <h2>10. Uji Pemahaman &amp; Latihan Mandiri</h2>
-            <p>
-              Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
-              logika berikut:
-            </p>
-
-            <div class="quiz-box">
-              <div class="quiz-item">
-                <h4>Pertanyaan 1:</h4>
+            <div class="summary-item">
+              <span class="summary-num">2</span>
+              <div>
+                <strong>Fungsi <code>main()</code></strong>
                 <p>
-                  Mengapa kita perlu menuliskan
-                  <code>#include &lt;stdio.h&gt;</code>
-                  di bagian paling atas program Bahasa C?
+                  Titik awal wajib bagi setiap program C; semua instruksi
+                  utama ditulis di dalam blok <code>{ }</code>.
                 </p>
-                <details>
-                  <summary>Lihat Kunci Jawaban</summary>
-                  <div class="answer-content">
-                    <strong>Jawaban: Untuk memuat fungsi Input/Output</strong>
-                    <p>
-                      File header <code>stdio.h</code> menyediakan definisi
-                      fungsi standar seperti <code>printf()</code> dan
-                      <code>scanf()</code> agar bisa digunakan di dalam program.
-                    </p>
-                  </div>
-                </details>
               </div>
-
-              <div class="quiz-item">
-                <h4>Pertanyaan 2:</h4>
+            </div>
+            <div class="summary-item">
+              <span class="summary-num">3</span>
+              <div>
+                <strong>Statement &amp; Titik Koma</strong>
                 <p>
-                  Apa tujuan penulisan <code>return 0;</code> di bagian akhir
-                  fungsi <code>int main()</code>?
+                  Setiap baris perintah dieksekusi berurutan dari atas ke
+                  bawah dan wajib diakhiri tanda <code>;</code>.
                 </p>
-                <details>
-                  <summary>Lihat Kunci Jawaban</summary>
-                  <div class="answer-content">
-                    <strong
-                      >Jawaban: Menandakan program selesai tanpa error</strong
-                    >
-                    <p>
-                      Nilai <code>0</code> dikembalikan ke sistem operasi
-                      sebagai status bahwa program berhasil dijalankan hingga
-                      akhir.
-                    </p>
-                  </div>
-                </details>
               </div>
-
-              <div class="quiz-item challenge">
-                <h4>Tantangan Coding Mini:</h4>
+            </div>
+            <div class="summary-item">
+              <span class="summary-num">4</span>
+              <div>
+                <strong>Komentar &amp; Kerapian</strong>
                 <p>
-                  Buatlah kerangka lengkap program C yang memiliki komentar
-                  identitas di bagian atas, memuat header <code>stdio.h</code>,
-                  lalu mencetak kalimat
-                  <strong>"Struktur Dasar C Berhasil!"</strong> di dalam
-                  <code>main()</code>!
+                  Gunakan <code>//</code> atau <code>/* */</code> serta
+                  indentasi rapi agar kode mudah dipahami dan dipelihara.
                 </p>
-                <details>
-                  <summary>Lihat Petunjuk / Clue Solusi</summary>
-                  <div class="answer-content">
-                    <p>Susun header, komentar, fungsi main, dan return 0:</p>
-                    <code
-                      >// Program Pertamaku<br />#include &lt;stdio.h&gt;<br />int
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="latihan" class="content-section">
+          <h2>10. Uji Pemahaman &amp; Latihan Mandiri</h2>
+          <p>
+            Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
+            logika berikut:
+          </p>
+
+          <div class="quiz-box">
+            <div class="quiz-item">
+              <h4>Pertanyaan 1:</h4>
+              <p>
+                Mengapa kita perlu menuliskan
+                <code>#include &lt;stdio.h&gt;</code>
+                di bagian paling atas program Bahasa C?
+              </p>
+              <details>
+                <summary>Lihat Kunci Jawaban</summary>
+                <div class="answer-content">
+                  <strong>Jawaban: Untuk memuat fungsi Input/Output</strong>
+                  <p>
+                    File header <code>stdio.h</code> menyediakan definisi
+                    fungsi standar seperti <code>printf()</code> dan
+                    <code>scanf()</code> agar bisa digunakan di dalam program.
+                  </p>
+                </div>
+              </details>
+            </div>
+
+            <div class="quiz-item">
+              <h4>Pertanyaan 2:</h4>
+              <p>
+                Apa tujuan penulisan <code>return 0;</code> di bagian akhir
+                fungsi <code>int main()</code>?
+              </p>
+              <details>
+                <summary>Lihat Kunci Jawaban</summary>
+                <div class="answer-content">
+                  <strong>Jawaban: Menandakan program selesai tanpa error</strong>
+                  <p>
+                    Nilai <code>0</code> dikembalikan ke sistem operasi
+                    sebagai status bahwa program berhasil dijalankan hingga
+                    akhir.
+                  </p>
+                </div>
+              </details>
+            </div>
+
+            <div class="quiz-item challenge">
+              <h4>Tantangan Coding Mini:</h4>
+              <p>
+                Buatlah kerangka lengkap program C yang memiliki komentar
+                identitas di bagian atas, memuat header <code>stdio.h</code>,
+                lalu mencetak kalimat
+                <strong>"Struktur Dasar C Berhasil!"</strong> di dalam
+                <code>main()</code>!
+              </p>
+              <details>
+                <summary>Lihat Petunjuk / Clue Solusi</summary>
+                <div class="answer-content">
+                  <p>Susun header, komentar, fungsi main, dan return 0:</p>
+                  <code>// Program Pertamaku<br />#include &lt;stdio.h&gt;<br />int
                       main() { printf("Struktur Dasar C Berhasil!\n"); return 0;
-                      }</code
-                    >
-                  </div>
-                </details>
-              </div>
+                      }</code>
+                </div>
+              </details>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <nav class="materi-pagination" aria-label="Navigasi materi">
-            <a href="../DDP.html" class="btn-nav btn-prev">
-              <span class="nav-arrow" aria-hidden="true">←</span>
-              <div>
-                <span class="nav-sub">Kembali ke Daftar</span>
-                <span class="nav-title">Menu Materi DDP</span>
-              </div>
-            </a>
-            <a href="procedure_function.html" class="btn-nav btn-next">
-              <div>
-                <span class="nav-sub">Materi Selanjutnya</span>
-                <span class="nav-title">Operator</span>
-              </div>
-              <span class="nav-arrow" aria-hidden="true">→</span>
-            </a>
-          </nav>
-        </article>
-      </div>
-    </main>
+        <nav class="materi-pagination" aria-label="Navigasi materi">
+          <a href="../DDP.html" class="btn-nav btn-prev">
+            <span class="nav-arrow" aria-hidden="true">←</span>
+            <div>
+              <span class="nav-sub">Kembali ke Daftar</span>
+              <span class="nav-title">Menu Materi DDP</span>
+            </div>
+          </a>
+          <a href="/Pintar-Kita-2/Tampilan Materi Web/Dasar-Dasar Permogrraman/Operator/operator.html"
+            class="btn-nav btn-next">
+            <div>
+              <span class="nav-sub">Materi Selanjutnya</span>
+              <span class="nav-title">Operator</span>
+            </div>
+            <span class="nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
 
-    <footer>
-      <div class="footer-content">
-        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
-        <p>
-          <a
-            href="../../../Tampilan%20About%20Us/about_us.html"
-            class="link-footer"
-            >About Us</a
-          >
-          •
-          <a href="../../../Tampilan Help Web/help.html" class="link-footer"
-            >Pusat Bantuan</a
-          >
-        </p>
-      </div>
-    </footer>
-  </body>
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+      <p>
+        <a href="../../../Tampilan%20About%20Us/about_us.html" class="link-footer">About Us</a>
+        •
+        <a href="../../../Tampilan Help Web/help.html" class="link-footer">Pusat Bantuan</a>
+      </p>
+    </div>
+  </footer>
+</body>
+
 </html>

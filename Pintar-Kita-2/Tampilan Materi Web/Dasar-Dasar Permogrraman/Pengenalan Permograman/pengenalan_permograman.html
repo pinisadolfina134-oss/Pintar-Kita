@@ -1,230 +1,223 @@
 <!doctype html>
 <html lang="id">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      Materi Pengenalan Pemrograman - Dasar-Dasar Pemrograman | PintarKita
-    </title>
-    <link rel="stylesheet" href="permograman.css" />
-  </head>
 
-  <body>
-    <header>
-      <div class="logo">
-        <img
-          src="../../../Asset/PintarKita_logo_referensi.svg"
-          alt="Logo Pintar Kita"
-          class="logo-icon"
-        />
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>
+    Materi Pengenalan Pemrograman - Dasar-Dasar Pemrograman | PintarKita
+  </title>
+  <link rel="stylesheet" href="permograman.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="../../../Asset/PintarKita_logo_referensi.svg" alt="Logo Pintar Kita" class="logo-icon" />
+    </div>
+    <nav aria-label="Navigasi utama">
+      <a href="../../../Tampilan Awal Web/Web Selamat Datang/welcome.html">Home</a>
+      <a href="../../../Tampilan Help Web/help.html">Help</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Breadcrumb Navigasi -->
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../index.html">Home</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
+      <span class="separator" aria-hidden="true">/</span>
+      <span class="current">Pengenalan Pemrograman</span>
+    </nav>
+
+    <section class="materi-hero">
+      <span class="badge">Dasar-Dasar Pemrograman</span>
+      <h1>Memahami Konsep <span>Pengenalan Pemrograman</span></h1>
+      <p class="hero-desc">
+        Pelajari cara kerja komputer, konsep algoritma, jenis bahasa
+        pemrograman, hingga langkah menulis dan menjalankan kode program
+        pertamamu dari nol.
+      </p>
+      <div class="meta-info">
+        <span class="meta-item">Estimasi Belajar: 15 Menit</span>
+        <span class="meta-item">Tingkat: Pemula</span>
+        <span class="meta-item">Bahasa: C / Algoritma</span>
       </div>
-      <nav aria-label="Navigasi utama">
-        <a href="../../../Tampilan Awal Web/Web Selamat Datang/welcome.html"
-          >Home</a
-        >
-        <a href="../../../Tampilan Help Web/help.html">Help</a>
-      </nav>
-    </header>
+    </section>
 
-    <main class="container">
-      <!-- Breadcrumb Navigasi -->
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="../../index.html">Home</a>
-        <span class="separator" aria-hidden="true">/</span>
-        <a href="../DDP.html">Dasar-Dasar Pemrograman</a>
-        <span class="separator" aria-hidden="true">/</span>
-        <span class="current">Pengenalan Pemrograman</span>
-      </nav>
-
-      <section class="materi-hero">
-        <span class="badge">Dasar-Dasar Pemrograman</span>
-        <h1>Memahami Konsep <span>Pengenalan Pemrograman</span></h1>
-        <p class="hero-desc">
-          Pelajari cara kerja komputer, konsep algoritma, jenis bahasa
-          pemrograman, hingga langkah menulis dan menjalankan kode program
-          pertamamu dari nol.
-        </p>
-        <div class="meta-info">
-          <span class="meta-item">Estimasi Belajar: 15 Menit</span>
-          <span class="meta-item">Tingkat: Pemula</span>
-          <span class="meta-item">Bahasa: C / Algoritma</span>
+    <div class="content-wrapper">
+      <aside class="toc-sidebar">
+        <div class="toc-box">
+          <h2>Daftar Isi Materi</h2>
+          <ul class="toc-list">
+            <li><a href="#pengertian">1. Apa Itu Pemrograman?</a></li>
+            <li>
+              <a href="#mengapa-belajar">2. Mengapa Belajar Pemrograman?</a>
+            </li>
+            <li>
+              <a href="#karakteristik">3. Komponen Utama Program</a>
+            </li>
+            <li>
+              <a href="#bahasa-pemrograman">4. Jenis Bahasa Pemrograman</a>
+            </li>
+            <li>
+              <a href="#program-pertama">5. Struktur Program Pertama</a>
+            </li>
+            <li>
+              <a href="#algoritma">6. Algoritma &amp; Logika</a>
+            </li>
+            <li>
+              <a href="#compiler-interpreter">7. Compiler vs Interpreter</a>
+            </li>
+            <li><a href="#contoh-kasus">8. Contoh Studi Kasus</a></li>
+            <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
+            <li><a href="#latihan">10. Uji Pemahaman</a></li>
+          </ul>
         </div>
-      </section>
+      </aside>
 
-      <div class="content-wrapper">
-        <aside class="toc-sidebar">
-          <div class="toc-box">
-            <h2>Daftar Isi Materi</h2>
-            <ul class="toc-list">
-              <li><a href="#pengertian">1. Apa Itu Pemrograman?</a></li>
-              <li>
-                <a href="#mengapa-belajar">2. Mengapa Belajar Pemrograman?</a>
-              </li>
-              <li>
-                <a href="#karakteristik">3. Komponen Utama Program</a>
-              </li>
-              <li>
-                <a href="#bahasa-pemrograman">4. Jenis Bahasa Pemrograman</a>
-              </li>
-              <li>
-                <a href="#program-pertama">5. Struktur Program Pertama</a>
-              </li>
-              <li>
-                <a href="#algoritma">6. Algoritma &amp; Logika</a>
-              </li>
-              <li>
-                <a href="#compiler-interpreter">7. Compiler vs Interpreter</a>
-              </li>
-              <li><a href="#contoh-kasus">8. Contoh Studi Kasus</a></li>
-              <li><a href="#rangkuman">9. Rangkuman Materi</a></li>
-              <li><a href="#latihan">10. Uji Pemahaman</a></li>
-            </ul>
-          </div>
-        </aside>
+      <article class="materi-body">
+        <!-- 1. Pengertian Pemrograman -->
+        <section id="pengertian" class="content-section">
+          <h2>1. Apa Itu Pemrograman?</h2>
+          <p>
+            <strong>Pemrograman</strong> (<em>Programming</em>) adalah proses
+            menulis, menguji, dan memelihara sekumpulan instruksi terstruktur
+            yang disebut <strong>kode program</strong> agar komputer dapat
+            menjalankan tugas tertentu secara otomatis dan akurat.
+          </p>
 
-        <article class="materi-body">
-          <!-- 1. Pengertian Pemrograman -->
-          <section id="pengertian" class="content-section">
-            <h2>1. Apa Itu Pemrograman?</h2>
-            <p>
-              <strong>Pemrograman</strong> (<em>Programming</em>) adalah proses
-              menulis, menguji, dan memelihara sekumpulan instruksi terstruktur
-              yang disebut <strong>kode program</strong> agar komputer dapat
-              menjalankan tugas tertentu secara otomatis dan akurat.
-            </p>
-
-            <div class="analogi-card">
-              <div class="analogi-icon" aria-hidden="true">i</div>
-              <div>
-                <h4>Analogi Dunia Nyata: Resep Masakan</h4>
-                <p>
-                  Bayangkan kamu sedang memberikan resep membuat nasi goreng
-                  kepada seorang koki robot yang sangat patuh. Koki tersebut
-                  adalah <strong>Komputer</strong>, langkah-langkah memasak yang
-                  runtut adalah <strong>Algoritma</strong>, bahasa yang ditulis
-                  di buku resep adalah <strong>Bahasa Pemrograman</strong>, dan
-                  nasi goreng yang matang adalah <strong>Output</strong>.
-                </p>
-              </div>
+          <div class="analogi-card">
+            <div class="analogi-icon" aria-hidden="true">i</div>
+            <div>
+              <h4>Analogi Dunia Nyata: Resep Masakan</h4>
+              <p>
+                Bayangkan kamu sedang memberikan resep membuat nasi goreng
+                kepada seorang koki robot yang sangat patuh. Koki tersebut
+                adalah <strong>Komputer</strong>, langkah-langkah memasak yang
+                runtut adalah <strong>Algoritma</strong>, bahasa yang ditulis
+                di buku resep adalah <strong>Bahasa Pemrograman</strong>, dan
+                nasi goreng yang matang adalah <strong>Output</strong>.
+              </p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="mengapa-belajar" class="content-section">
-            <h2>2. Mengapa Harus Belajar Pemrograman?</h2>
-            <p>
-              Komputer tidak bisa memahami kalimat manusia yang ambigu. Kita
-              membutuhkan bahasa pemrograman agar instruksi menjadi jelas,
-              pasti, dan dapat dieksekusi oleh mesin:
-            </p>
+        <section id="mengapa-belajar" class="content-section">
+          <h2>2. Mengapa Harus Belajar Pemrograman?</h2>
+          <p>
+            Komputer tidak bisa memahami kalimat manusia yang ambigu. Kita
+            membutuhkan bahasa pemrograman agar instruksi menjadi jelas,
+            pasti, dan dapat dieksekusi oleh mesin:
+          </p>
 
-            <!-- Perbandingan Kode -->
-            <div class="comparison-grid">
-              <div class="code-box bad-practice">
-                <span class="code-label">Instruksi Manusia (Ambigu)</span>
-                <pre><code>"Tolong hitungin nilai akhirnya dong,
+          <!-- Perbandingan Kode -->
+          <div class="comparison-grid">
+            <div class="code-box bad-practice">
+              <span class="code-label">Instruksi Manusia (Ambigu)</span>
+              <pre><code>"Tolong hitungin nilai akhirnya dong,
 kalau bagus ya lulus,
 kalau jelek ya nggak lulus."
 
 // Komputer bingung: "bagus" itu berapa?</code></pre>
-              </div>
+            </div>
 
-              <div class="code-box good-practice">
-                <span class="code-label"
-                  >Instruksi Program (Jelas &amp; Pasti)</span
-                >
-                <pre><code>// Aturan didefinisikan secara eksak
+            <div class="code-box good-practice">
+              <span class="code-label">Instruksi Program (Jelas &amp; Pasti)</span>
+              <pre><code>// Aturan didefinisikan secara eksak
 if (nilai &gt;= 75) {
     printf("Lulus");
 } else {
     printf("Tidak Lulus");
 }</code></pre>
-              </div>
             </div>
+          </div>
 
-            <p>
-              Dengan pemrograman, kita dapat mengotomatiskan pekerjaan berulang,
-              memecahkan masalah kompleks secara sistematis, serta membangun
-              aplikasi web, mobile, hingga kecerdasan buatan.
-            </p>
-          </section>
+          <p>
+            Dengan pemrograman, kita dapat mengotomatiskan pekerjaan berulang,
+            memecahkan masalah kompleks secara sistematis, serta membangun
+            aplikasi web, mobile, hingga kecerdasan buatan.
+          </p>
+        </section>
 
-          <section id="karakteristik" class="content-section">
-            <h2>3. Komponen Utama dalam Pemrograman</h2>
-            <p>
-              Setiap program komputer—seberapa pun besarnya—selalu dibangun di
-              atas beberapa prinsip dasar berikut:
-            </p>
+        <section id="karakteristik" class="content-section">
+          <h2>3. Komponen Utama dalam Pemrograman</h2>
+          <p>
+            Setiap program komputer—seberapa pun besarnya—selalu dibangun di
+            atas beberapa prinsip dasar berikut:
+          </p>
 
-            <ul class="feature-list">
-              <li>
-                <strong>Input (Masukan):</strong> Data yang diterima program
-                dari pengguna, file, atau sensor (misalnya ketikan keyboard).
-              </li>
-              <li>
-                <strong>Proses (Pengolahan):</strong> Langkah logika atau
-                perhitungan yang dilakukan komputer terhadap data masukan.
-              </li>
-              <li>
-                <strong>Output (Keluaran):</strong> Hasil akhir dari proses yang
-                ditampilkan ke layar, suara, atau disimpan ke penyimpanan.
-              </li>
-              <li>
-                <strong>Sintaks (Aturan Penulisan):</strong> Tata bahasa baku
-                yang wajib dipatuhi agar kode dapat dimengerti oleh komputer.
-              </li>
-            </ul>
+          <ul class="feature-list">
+            <li>
+              <strong>Input (Masukan):</strong> Data yang diterima program
+              dari pengguna, file, atau sensor (misalnya ketikan keyboard).
+            </li>
+            <li>
+              <strong>Proses (Pengolahan):</strong> Langkah logika atau
+              perhitungan yang dilakukan komputer terhadap data masukan.
+            </li>
+            <li>
+              <strong>Output (Keluaran):</strong> Hasil akhir dari proses yang
+              ditampilkan ke layar, suara, atau disimpan ke penyimpanan.
+            </li>
+            <li>
+              <strong>Sintaks (Aturan Penulisan):</strong> Tata bahasa baku
+              yang wajib dipatuhi agar kode dapat dimengerti oleh komputer.
+            </li>
+          </ul>
 
-            <div class="visual-diagram">
-              <h4>
-                Alur Siklus Pembuatan Program:
-                <code>Masalah -&gt; Eksekusi</code>
-              </h4>
-              <div class="array-table-wrapper">
-                <table class="array-table">
-                  <thead>
-                    <tr>
-                      <th>Tahap</th>
-                      <td>[ 1 ]</td>
-                      <td>[ 2 ]</td>
-                      <td>[ 3 ]</td>
-                      <td>[ 4 ]</td>
-                      <td>[ 5 ]</td>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <th>Proses</th>
-                      <td class="cell-val">Analisis</td>
-                      <td class="cell-val">Algoritma</td>
-                      <td class="cell-val">Coding</td>
-                      <td class="cell-val">Compile</td>
-                      <td class="cell-val">Testing</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-              <p class="diagram-caption">
-                - Pemrograman bukan hanya mengetik kode, melainkan dimulai dari
-                memahami masalah hingga menguji hasil program.
-              </p>
+          <div class="visual-diagram">
+            <h4>
+              Alur Siklus Pembuatan Program:
+              <code>Masalah -&gt; Eksekusi</code>
+            </h4>
+            <div class="array-table-wrapper">
+              <table class="array-table">
+                <thead>
+                  <tr>
+                    <th>Tahap</th>
+                    <td>[ 1 ]</td>
+                    <td>[ 2 ]</td>
+                    <td>[ 3 ]</td>
+                    <td>[ 4 ]</td>
+                    <td>[ 5 ]</td>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>Proses</th>
+                    <td class="cell-val">Analisis</td>
+                    <td class="cell-val">Algoritma</td>
+                    <td class="cell-val">Coding</td>
+                    <td class="cell-val">Compile</td>
+                    <td class="cell-val">Testing</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
-          </section>
-
-          <section id="bahasa-pemrograman" class="content-section">
-            <h2>4. Jenis-Jenis Bahasa Pemrograman</h2>
-            <p>
-              Bahasa pemrograman dikelompokkan berdasarkan seberapa dekat bahasa
-              tersebut dengan bahasa mesin (biner 0 dan 1) atau bahasa manusia.
+            <p class="diagram-caption">
+              - Pemrograman bukan hanya mengetik kode, melainkan dimulai dari
+              memahami masalah hingga menguji hasil program.
             </p>
+          </div>
+        </section>
 
-            <h3>Tingkatan Bahasa Pemrograman:</h3>
-            <div class="code-box">
-              <pre><code>Bahasa Mesin (010101) -&gt; Bahasa Assembly -&gt; Bahasa Tingkat Tinggi (C, Python, Java)</code></pre>
-            </div>
+        <section id="bahasa-pemrograman" class="content-section">
+          <h2>4. Jenis-Jenis Bahasa Pemrograman</h2>
+          <p>
+            Bahasa pemrograman dikelompokkan berdasarkan seberapa dekat bahasa
+            tersebut dengan bahasa mesin (biner 0 dan 1) atau bahasa manusia.
+          </p>
 
-            <h3>Contoh Mencetak Teks di Beberapa Bahasa Tingkat Tinggi:</h3>
-            <div class="code-box">
-              <pre><code>// 1. Bahasa C (Cepat, dekat dengan sistem &amp; memori)
+          <h3>Tingkatan Bahasa Pemrograman:</h3>
+          <div class="code-box">
+            <pre><code>Bahasa Mesin (010101) -&gt; Bahasa Assembly -&gt; Bahasa Tingkat Tinggi (C, Python, Java)</code></pre>
+          </div>
+
+          <h3>Contoh Mencetak Teks di Beberapa Bahasa Tingkat Tinggi:</h3>
+          <div class="code-box">
+            <pre><code>// 1. Bahasa C (Cepat, dekat dengan sistem &amp; memori)
 printf("Halo Dunia!\n");
 
 // 2. Bahasa Python (Ringkas, populer untuk AI &amp; Data)
@@ -235,19 +228,19 @@ console.log("Halo Dunia!");
 
 // 4. Bahasa Java (Populer untuk Enterprise &amp; Android)
 System.out.println("Halo Dunia!");</code></pre>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="program-pertama" class="content-section">
-            <h2>5. Struktur Program Pertama (Hello World)</h2>
-            <p>
-              Tradisi pertama saat belajar bahasa pemrograman baru adalah
-              membuat program <strong>Hello World</strong>. Berikut adalah
-              anatomi dasar program dalam Bahasa C:
-            </p>
+        <section id="program-pertama" class="content-section">
+          <h2>5. Struktur Program Pertama (Hello World)</h2>
+          <p>
+            Tradisi pertama saat belajar bahasa pemrograman baru adalah
+            membuat program <strong>Hello World</strong>. Berikut adalah
+            anatomi dasar program dalam Bahasa C:
+          </p>
 
-            <div class="code-box">
-              <pre><code>#include &lt;stdio.h&gt; // Memanggil pustaka standar untuk input/output
+          <div class="code-box">
+            <pre><code>#include &lt;stdio.h&gt; // Memanggil pustaka standar untuk input/output
 
 // Fungsi main() adalah titik awal program dijalankan
 int main() {
@@ -257,37 +250,35 @@ int main() {
     // Mengembalikan nilai 0 sebagai tanda program selesai tanpa error
     return 0;
 }</code></pre>
+          </div>
+
+          <div class="alert-box warning">
+            <div class="alert-icon" aria-hidden="true">!</div>
+            <div>
+              <strong>Hati-hati: Case-Sensitive &amp; Titik Koma (;)!</strong>
+              <p>
+                Bahasa C bersifat <em>case-sensitive</em>, artinya
+                <code>printf</code> berbeda dengan <code>Printf</code>. Selain
+                itu, hampir setiap baris perintah wajib diakhiri dengan tanda
+                titik koma (<code>;</code>). Melupakan satu titik koma saja
+                akan menyebabkan <em>Syntax Error</em> saat kompilasi.
+              </p>
             </div>
+          </div>
+        </section>
 
-            <div class="alert-box warning">
-              <div class="alert-icon" aria-hidden="true">!</div>
-              <div>
-                <strong>Hati-hati: Case-Sensitive &amp; Titik Koma (;)!</strong>
-                <p>
-                  Bahasa C bersifat <em>case-sensitive</em>, artinya
-                  <code>printf</code> berbeda dengan <code>Printf</code>. Selain
-                  itu, hampir setiap baris perintah wajib diakhiri dengan tanda
-                  titik koma (<code>;</code>). Melupakan satu titik koma saja
-                  akan menyebabkan <em>Syntax Error</em> saat kompilasi.
-                </p>
-              </div>
-            </div>
-          </section>
+        <section id="algoritma" class="content-section">
+          <h2>6. Algoritma &amp; Logika Pemrograman</h2>
+          <p>
+            Sebelum menulis kode, programmer merancang
+            <strong>Algoritma</strong>—yaitu urutan langkah logis untuk
+            menyelesaikan masalah. Setelah alurnya jelas, barulah algoritma
+            diterjemahkan ke dalam kode program.
+          </p>
 
-          <section id="algoritma" class="content-section">
-            <h2>6. Algoritma &amp; Logika Pemrograman</h2>
-            <p>
-              Sebelum menulis kode, programmer merancang
-              <strong>Algoritma</strong>—yaitu urutan langkah logis untuk
-              menyelesaikan masalah. Setelah alurnya jelas, barulah algoritma
-              diterjemahkan ke dalam kode program.
-            </p>
-
-            <div class="code-box">
-              <span class="code-label"
-                >Contoh: Algoritma Menghitung Luas Persegi Panjang</span
-              >
-              <pre><code>#include &lt;stdio.h&gt;
+          <div class="code-box">
+            <span class="code-label">Contoh: Algoritma Menghitung Luas Persegi Panjang</span>
+            <pre><code>#include &lt;stdio.h&gt;
 
 int main() {
     // 1. Deklarasi variabel (wadah penyimpan data)
@@ -308,43 +299,43 @@ int main() {
     printf("\nLuas persegi panjang adalah: %.2f\n", luas);
     return 0;
 }</code></pre>
+          </div>
+        </section>
+
+        <section id="compiler-interpreter" class="content-section">
+          <h2>7. Cara Kerja: Compiler vs Interpreter</h2>
+          <p>
+            Komputer hanya mengerti bahasa mesin (biner). Oleh karena itu,
+            kode yang kita tulis (<em>Source Code</em>) harus diterjemahkan
+            terlebih dahulu menggunakan <strong>Compiler</strong> atau
+            <strong>Interpreter</strong>.
+          </p>
+
+          <h3>Alur Penerjemahan Kode:</h3>
+          <div class="code-box">
+            <pre><code>Source Code (.c / .py) -&gt; Translator (Compiler / Interpreter) -&gt; Eksekusi Komputer</code></pre>
+          </div>
+
+          <div class="matrix-card">
+            <h4>Perbandingan Compiler vs Interpreter:</h4>
+            <div class="matrix-grid">
+              <div class="matrix-cell header-col">Aspek</div>
+              <div class="matrix-cell header-col">Compiler</div>
+              <div class="matrix-cell header-col">Interpreter</div>
+
+              <div class="matrix-cell">Cara Kerja</div>
+              <div class="matrix-cell">Terjemahkan sekaligus</div>
+              <div class="matrix-cell">Baris demi baris</div>
+
+              <div class="matrix-cell">Contoh Bahasa</div>
+              <div class="matrix-cell">C, C++, Go</div>
+              <div class="matrix-cell">Python, JavaScript</div>
             </div>
-          </section>
+          </div>
 
-          <section id="compiler-interpreter" class="content-section">
-            <h2>7. Cara Kerja: Compiler vs Interpreter</h2>
-            <p>
-              Komputer hanya mengerti bahasa mesin (biner). Oleh karena itu,
-              kode yang kita tulis (<em>Source Code</em>) harus diterjemahkan
-              terlebih dahulu menggunakan <strong>Compiler</strong> atau
-              <strong>Interpreter</strong>.
-            </p>
-
-            <h3>Alur Penerjemahan Kode:</h3>
-            <div class="code-box">
-              <pre><code>Source Code (.c / .py) -&gt; Translator (Compiler / Interpreter) -&gt; Eksekusi Komputer</code></pre>
-            </div>
-
-            <div class="matrix-card">
-              <h4>Perbandingan Compiler vs Interpreter:</h4>
-              <div class="matrix-grid">
-                <div class="matrix-cell header-col">Aspek</div>
-                <div class="matrix-cell header-col">Compiler</div>
-                <div class="matrix-cell header-col">Interpreter</div>
-
-                <div class="matrix-cell">Cara Kerja</div>
-                <div class="matrix-cell">Terjemahkan sekaligus</div>
-                <div class="matrix-cell">Baris demi baris</div>
-
-                <div class="matrix-cell">Contoh Bahasa</div>
-                <div class="matrix-cell">C, C++, Go</div>
-                <div class="matrix-cell">Python, JavaScript</div>
-              </div>
-            </div>
-
-            <h3>Contoh Kompilasi &amp; Eksekusi Bahasa C di Terminal:</h3>
-            <div class="code-box">
-              <pre><code># 1. Mengompilasi file halo.c menjadi file eksekusi bernama halo
+          <h3>Contoh Kompilasi &amp; Eksekusi Bahasa C di Terminal:</h3>
+          <div class="code-box">
+            <pre><code># 1. Mengompilasi file halo.c menjadi file eksekusi bernama halo
 gcc halo.c -o halo
 
 # 2. Menjalankan program hasil kompilasi (Linux / macOS)
@@ -352,19 +343,19 @@ gcc halo.c -o halo
 
 # 3. Menjalankan program hasil kompilasi (Windows)
 halo.exe</code></pre>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="contoh-kasus" class="content-section">
-            <h2>8. Contoh Kasus: Program Sapaan Interaktif</h2>
-            <p>
-              Berikut contoh program sederhana yang menggabungkan konsep input,
-              penyimpanan data sementara, dan output untuk menyapa pengguna:
-            </p>
+        <section id="contoh-kasus" class="content-section">
+          <h2>8. Contoh Kasus: Program Sapaan Interaktif</h2>
+          <p>
+            Berikut contoh program sederhana yang menggabungkan konsep input,
+            penyimpanan data sementara, dan output untuk menyapa pengguna:
+          </p>
 
-            <div class="code-box">
-              <span class="code-label">Program Interaktif Sederhana</span>
-              <pre><code>#include &lt;stdio.h&gt;
+          <div class="code-box">
+            <span class="code-label">Program Interaktif Sederhana</span>
+            <pre><code>#include &lt;stdio.h&gt;
 
 int main() {
     char nama[50];
@@ -383,160 +374,154 @@ int main() {
 
     return 0;
 }</code></pre>
-            </div>
-          </section>
+          </div>
+        </section>
 
-          <section id="rangkuman" class="content-section">
-            <h2>9. Rangkuman Materi</h2>
-            <div class="summary-cards">
-              <div class="summary-item">
-                <span class="summary-num">1</span>
-                <div>
-                  <strong>Program adalah Instruksi</strong>
-                  <p>
-                    Pemrograman adalah cara kita memberi perintah terstruktur
-                    kepada komputer untuk menyelesaikan masalah.
-                  </p>
-                </div>
-              </div>
-              <div class="summary-item">
-                <span class="summary-num">2</span>
-                <div>
-                  <strong>Pola Input-Proses-Output</strong>
-                  <p>
-                    Hampir semua program bekerja dengan menerima masukan,
-                    mengolahnya, lalu menghasilkan keluaran.
-                  </p>
-                </div>
-              </div>
-              <div class="summary-item">
-                <span class="summary-num">3</span>
-                <div>
-                  <strong>Pentingnya Algoritma</strong>
-                  <p>
-                    Logika dan urutan langkah jauh lebih penting daripada
-                    sekadar menghafal sintaks bahasa pemrograman.
-                  </p>
-                </div>
-              </div>
-              <div class="summary-item">
-                <span class="summary-num">4</span>
-                <div>
-                  <strong>Compiler &amp; Interpreter</strong>
-                  <p>
-                    Keduanya bertugas menerjemahkan kode manusia menjadi bahasa
-                    mesin agar bisa dijalankan komputer.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="latihan" class="content-section">
-            <h2>10. Uji Pemahaman &amp; Latihan Mandiri</h2>
-            <p>
-              Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
-              logika berikut:
-            </p>
-
-            <div class="quiz-box">
-              <div class="quiz-item">
-                <h4>Pertanyaan 1:</h4>
-                <p>
-                  Fungsi apa yang menjadi titik awal eksekusi pada setiap
-                  program Bahasa C?
-                </p>
-                <details>
-                  <summary>Lihat Kunci Jawaban</summary>
-                  <div class="answer-content">
-                    <strong>Jawaban: Fungsi <code>main()</code></strong>
-                    <p>
-                      Komputer selalu mencari dan memulai eksekusi program C
-                      dari dalam blok <code>int main() { ... }</code>.
-                    </p>
-                  </div>
-                </details>
-              </div>
-
-              <div class="quiz-item">
-                <h4>Pertanyaan 2:</h4>
-                <p>
-                  Apa perbedaan utama antara <em>Compiler</em> dan
-                  <em>Interpreter</em> dalam menerjemahkan kode?
-                </p>
-                <details>
-                  <summary>Lihat Kunci Jawaban</summary>
-                  <div class="answer-content">
-                    <strong>Jawaban: Cara penerjemahannya</strong>
-                    <p>
-                      Compiler menerjemahkan seluruh kode sekaligus sebelum
-                      dijalankan, sedangkan Interpreter menerjemahkan dan
-                      menjalankan kode baris demi baris.
-                    </p>
-                  </div>
-                </details>
-              </div>
-
-              <div class="quiz-item challenge">
-                <h4>Tantangan Coding Mini:</h4>
-                <p>
-                  Buatlah program C sederhana yang mencetak
-                  <strong>Nama Lengkap</strong>, <strong>Jurusan</strong>, dan
-                  <strong>Motivasi Belajar Coding</strong> milikmu dalam 3 baris
-                  terpisah!
-                </p>
-                <details>
-                  <summary>Lihat Petunjuk / Clue Solusi</summary>
-                  <div class="answer-content">
-                    <p>
-                      Gunakan fungsi <code>printf</code> dan karakter
-                      <code>\n</code> untuk membuat baris baru:
-                    </p>
-                    <code
-                      >printf("Nama: Budi\nJurusan: Informatika\nMotivasi: Ingin
-                      membuat aplikasi\n");</code
-                    >
-                  </div>
-                </details>
-              </div>
-            </div>
-          </section>
-
-          <nav class="materi-pagination" aria-label="Navigasi materi">
-            <a href="../DDP.html" class="btn-nav btn-prev">
-              <span class="nav-arrow" aria-hidden="true">←</span>
+        <section id="rangkuman" class="content-section">
+          <h2>9. Rangkuman Materi</h2>
+          <div class="summary-cards">
+            <div class="summary-item">
+              <span class="summary-num">1</span>
               <div>
-                <span class="nav-sub">Kembali ke Daftar</span>
-                <span class="nav-title">Menu Materi DDP</span>
+                <strong>Program adalah Instruksi</strong>
+                <p>
+                  Pemrograman adalah cara kita memberi perintah terstruktur
+                  kepada komputer untuk menyelesaikan masalah.
+                </p>
               </div>
-            </a>
-            <a href="procedure_function.html" class="btn-nav btn-next">
+            </div>
+            <div class="summary-item">
+              <span class="summary-num">2</span>
               <div>
-                <span class="nav-sub">Materi Selanjutnya</span>
-                <span class="nav-title">Struktur Dasar Program</span>
+                <strong>Pola Input-Proses-Output</strong>
+                <p>
+                  Hampir semua program bekerja dengan menerima masukan,
+                  mengolahnya, lalu menghasilkan keluaran.
+                </p>
               </div>
-              <span class="nav-arrow" aria-hidden="true">→</span>
-            </a>
-          </nav>
-        </article>
-      </div>
-    </main>
+            </div>
+            <div class="summary-item">
+              <span class="summary-num">3</span>
+              <div>
+                <strong>Pentingnya Algoritma</strong>
+                <p>
+                  Logika dan urutan langkah jauh lebih penting daripada
+                  sekadar menghafal sintaks bahasa pemrograman.
+                </p>
+              </div>
+            </div>
+            <div class="summary-item">
+              <span class="summary-num">4</span>
+              <div>
+                <strong>Compiler &amp; Interpreter</strong>
+                <p>
+                  Keduanya bertugas menerjemahkan kode manusia menjadi bahasa
+                  mesin agar bisa dijalankan komputer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-    <footer>
-      <div class="footer-content">
-        <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
-        <p>
-          <a
-            href="../../../Tampilan%20About%20Us/about_us.html"
-            class="link-footer"
-            >About Us</a
-          >
-          •
-          <a href="../../../Tampilan Help Web/help.html" class="link-footer"
-            >Pusat Bantuan</a
-          >
-        </p>
-      </div>
-    </footer>
-  </body>
+        <section id="latihan" class="content-section">
+          <h2>10. Uji Pemahaman &amp; Latihan Mandiri</h2>
+          <p>
+            Coba uji pemahamanmu dengan menjawab pertanyaan dan tantangan
+            logika berikut:
+          </p>
+
+          <div class="quiz-box">
+            <div class="quiz-item">
+              <h4>Pertanyaan 1:</h4>
+              <p>
+                Fungsi apa yang menjadi titik awal eksekusi pada setiap
+                program Bahasa C?
+              </p>
+              <details>
+                <summary>Lihat Kunci Jawaban</summary>
+                <div class="answer-content">
+                  <strong>Jawaban: Fungsi <code>main()</code></strong>
+                  <p>
+                    Komputer selalu mencari dan memulai eksekusi program C
+                    dari dalam blok <code>int main() { ... }</code>.
+                  </p>
+                </div>
+              </details>
+            </div>
+
+            <div class="quiz-item">
+              <h4>Pertanyaan 2:</h4>
+              <p>
+                Apa perbedaan utama antara <em>Compiler</em> dan
+                <em>Interpreter</em> dalam menerjemahkan kode?
+              </p>
+              <details>
+                <summary>Lihat Kunci Jawaban</summary>
+                <div class="answer-content">
+                  <strong>Jawaban: Cara penerjemahannya</strong>
+                  <p>
+                    Compiler menerjemahkan seluruh kode sekaligus sebelum
+                    dijalankan, sedangkan Interpreter menerjemahkan dan
+                    menjalankan kode baris demi baris.
+                  </p>
+                </div>
+              </details>
+            </div>
+
+            <div class="quiz-item challenge">
+              <h4>Tantangan Coding Mini:</h4>
+              <p>
+                Buatlah program C sederhana yang mencetak
+                <strong>Nama Lengkap</strong>, <strong>Jurusan</strong>, dan
+                <strong>Motivasi Belajar Coding</strong> milikmu dalam 3 baris
+                terpisah!
+              </p>
+              <details>
+                <summary>Lihat Petunjuk / Clue Solusi</summary>
+                <div class="answer-content">
+                  <p>
+                    Gunakan fungsi <code>printf</code> dan karakter
+                    <code>\n</code> untuk membuat baris baru:
+                  </p>
+                  <code>printf("Nama: Budi\nJurusan: Informatika\nMotivasi: Ingin
+                      membuat aplikasi\n");</code>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <nav class="materi-pagination" aria-label="Navigasi materi">
+          <a href="../DDP.html" class="btn-nav btn-prev">
+            <span class="nav-arrow" aria-hidden="true">←</span>
+            <div>
+              <span class="nav-sub">Kembali ke Daftar</span>
+              <span class="nav-title">Menu Materi DDP</span>
+            </div>
+          </a>
+          <a href="/Pintar-Kita-2/Tampilan Materi Web/Dasar-Dasar Permogrraman/Struktur Dasar Program/struktur.html"
+            class="btn-nav btn-next">
+            <div>
+              <span class="nav-sub">Materi Selanjutnya</span>
+              <span class="nav-title">Struktur Dasar Program</span>
+            </div>
+            <span class="nav-arrow" aria-hidden="true">→</span>
+          </a>
+        </nav>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>&copy; 2026 PintarKita. Platform Belajar Teknologi Informasi.</p>
+      <p>
+        <a href="../../../Tampilan%20About%20Us/about_us.html" class="link-footer">About Us</a>
+        •
+        <a href="../../../Tampilan Help Web/help.html" class="link-footer">Pusat Bantuan</a>
+      </p>
+    </div>
+  </footer>
+</body>
+
 </html>
